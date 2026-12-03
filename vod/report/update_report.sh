@@ -14,7 +14,7 @@ TMP_DIR=$(mktemp -d)
 trap "rm -rf $TMP_DIR" EXIT
 
 # Get OAuth token
-TOKEN=$($DATABRICKS_CLI auth token --host "$HOST" 2>&1 | python3 -c "import json,sys;print(json.load(sys.stdin)['access_token'])" 2>/dev/null)
+TOKEN=$($DATABRICKS_CLI auth token --host "$HOST" 2>&1 | python3 -c "import json,sys;print(json.load(sys.stdin)['access_token'])" 2>/dev/null) || true
 
 if [ -z "$TOKEN" ]; then
   echo "Error: Not authenticated. Run: ~/bin/databricks auth login --host $HOST"
@@ -70,43 +70,46 @@ print(json.dumps({'warehouse_id': '$WAREHOUSE_ID', 'statement': q, 'wait_timeout
 }
 
 echo "Running queries..."
-echo "  [1/13] Unique users..."
+echo "  [1/14] Unique users..."
 run_query "$SCRIPT_DIR/queries/unique_users.sql" "$TMP_DIR/unique_users.json"
 
-echo "  [2/13] Total videos..."
+echo "  [2/14] Total videos..."
 run_query "$SCRIPT_DIR/queries/total_videos.sql" "$TMP_DIR/total_videos.json"
 
-echo "  [3/13] Daily users..."
+echo "  [3/14] Daily users..."
 run_query "$SCRIPT_DIR/queries/daily_users.sql" "$TMP_DIR/daily_users.json"
 
-echo "  [4/13] Returning users..."
+echo "  [4/14] Returning users..."
 run_query "$SCRIPT_DIR/queries/returning_users.sql" "$TMP_DIR/returning_users.json"
 
-echo "  [5/13] Video creation methods..."
+echo "  [5/14] Video creation methods..."
 run_query "$SCRIPT_DIR/queries/video_methods.sql" "$TMP_DIR/video_methods.json"
 
-echo "  [6/13] POC accounts..."
+echo "  [6/14] Video creation methods (IRP)..."
+run_query "$SCRIPT_DIR/queries/video_methods_irp.sql" "$TMP_DIR/video_methods_irp.json"
+
+echo "  [7/14] Top 20 active accounts..."
 run_query "$SCRIPT_DIR/queries/poc_accounts.sql" "$TMP_DIR/poc_accounts.json"
 
-echo "  [7/13] POC accounts (IRP)..."
+echo "  [8/14] Top 20 active accounts (IRP)..."
 run_query "$SCRIPT_DIR/queries/poc_accounts_irp.sql" "$TMP_DIR/poc_accounts_irp.json"
 
-echo "  [8/13] POC returning..."
+echo "  [9/14] Top 20 active returning..."
 run_query "$SCRIPT_DIR/queries/poc_returning.sql" "$TMP_DIR/poc_returning.json"
 
-echo "  [9/13] POC returning (IRP)..."
+echo "  [10/14] Top 20 active returning (IRP)..."
 run_query "$SCRIPT_DIR/queries/poc_returning_irp.sql" "$TMP_DIR/poc_returning_irp.json"
 
-echo "  [10/13] Free trial..."
+echo "  [11/14] Free trial..."
 run_query "$SCRIPT_DIR/queries/free_trial.sql" "$TMP_DIR/free_trial.json"
 
-echo "  [11/13] Free trial modal..."
+echo "  [12/14] Free trial modal..."
 run_query "$SCRIPT_DIR/queries/free_trial_modal.sql" "$TMP_DIR/free_trial_modal.json"
 
-echo "  [12/13] Free trial returning..."
+echo "  [13/14] Free trial returning..."
 run_query "$SCRIPT_DIR/queries/free_trial_returning.sql" "$TMP_DIR/free_trial_returning.json"
 
-echo "  [13/13] Free trial potential creators..."
+echo "  [14/14] Free trial potential creators..."
 run_query "$SCRIPT_DIR/queries/free_trial_potential.sql" "$TMP_DIR/free_trial_potential.json"
 
 if [ "$QUERY_FAILURES" -gt 0 ]; then
@@ -144,6 +147,7 @@ videos = load_resp("$TMP_DIR/total_videos.json")
 daily = load_resp("$TMP_DIR/daily_users.json")
 returning = load_resp("$TMP_DIR/returning_users.json")
 methods = load_resp("$TMP_DIR/video_methods.json")
+methods_irp = load_resp("$TMP_DIR/video_methods_irp.json")
 poc = load_resp("$TMP_DIR/poc_accounts.json")
 poc_irp = load_resp("$TMP_DIR/poc_accounts_irp.json")
 poc_ret = load_resp("$TMP_DIR/poc_returning.json")
@@ -175,9 +179,9 @@ for row in all_rows(daily):
     data['daily_users'].append({'date': d, 'count': c})
 
 data['video_methods'] = {}
-for row in all_rows(methods):
+for row in all_rows(methods) + all_rows(methods_irp):
     if row[0]:
-        data['video_methods'][row[0]] = int(row[1])
+        data['video_methods'][row[0]] = data['video_methods'].get(row[0], 0) + int(row[1])
 
 data['poc_accounts'] = []
 for row in all_rows(poc):
@@ -241,7 +245,7 @@ print(f"  Avg videos/user:   {data['avg_videos_per_user']}")
 print(f"  Returning users:   {data['returning_users_pct']}%")
 print(f"  Daily data points: {len(data['daily_users'])}")
 print(f"  Video methods:     {data['video_methods']}")
-print(f"  POC accounts:      {len(data['poc_accounts'])}")
+print(f"  Top 20 active:      {len(data['poc_accounts'])}")
 for a in data['poc_accounts']:
     print(f"    {a['name']:30s} users={a['active_users']} videos={a['videos_created']} last={a['last_active']}")
 print(f"  Free trial:        {len(data['free_trial'])}")

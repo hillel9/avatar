@@ -3,7 +3,7 @@ WITH user_activity AS (
         kuserId,
         COUNT(DISTINCT partition_date) AS active_days
     FROM nvp1.ovp_raw.application_events
-    WHERE partition_date >= CURRENT_DATE - INTERVAL '31 days'
+    WHERE partition_date >= CURRENT_DATE - INTERVAL '92 days'
         AND kalturaApplication = 'Avatar Videos'
         AND kuserId != 'Unknown'
     GROUP BY 1
