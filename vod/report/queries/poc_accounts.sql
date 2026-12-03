@@ -12,6 +12,7 @@ WHERE partition_date >= CURRENT_DATE - INTERVAL '92 days'
 AND kalturaApplication = 'Avatar Videos'
 AND partnerCrmId != 'Unknown'
     AND nvp1.ovp_raw.partner.partner_name NOT LIKE '%Kino%'
+    AND nvp1.ovp_raw.partner.partner_name != 'Erika Collmann'
 
 GROUP BY 1, 2
 ORDER BY active_monthly_users DESC
