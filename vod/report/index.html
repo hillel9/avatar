@@ -949,35 +949,6 @@
         </tr>
       </tbody>
     </table>
-    <div id="topAccountsPager" style="display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:16px;font-size:13px;color:#616161;">
-      <span id="topAccountsRange"></span>
-      <button type="button" data-dir="-1" aria-label="Previous page" style="border:1px solid #e0e0e0;background:#fff;border-radius:6px;padding:4px 12px;cursor:pointer;font-size:13px;color:#424242;">&lsaquo; Prev</button>
-      <button type="button" data-dir="1" aria-label="Next page" style="border:1px solid #e0e0e0;background:#fff;border-radius:6px;padding:4px 12px;cursor:pointer;font-size:13px;color:#424242;">Next &rsaquo;</button>
-    </div>
-    <script>
-    (function() {
-      const PAGE = 10;
-      const rows = Array.from(document.querySelectorAll('#topAccountsTable tbody tr'));
-      const pager = document.getElementById('topAccountsPager');
-      const range = document.getElementById('topAccountsRange');
-      const [prev, next] = pager.querySelectorAll('button');
-      const pages = Math.ceil(rows.length / PAGE);
-      let page = 0;
-      if (pages <= 1) { pager.style.display = 'none'; return; }
-      function render() {
-        rows.forEach((r, i) => { r.style.display = Math.floor(i / PAGE) === page ? '' : 'none'; });
-        range.textContent = (page * PAGE + 1) + '–' + Math.min((page + 1) * PAGE, rows.length) + ' of ' + rows.length;
-        prev.disabled = page === 0; next.disabled = page === pages - 1;
-        [prev, next].forEach(b => { b.style.opacity = b.disabled ? 0.4 : 1; b.style.cursor = b.disabled ? 'default' : 'pointer'; });
-      }
-      pager.addEventListener('click', e => {
-        const b = e.target.closest('button');
-        if (!b || b.disabled) return;
-        page += Number(b.dataset.dir); render();
-      });
-      render();
-    })();
-    </script>
   </div>
 
   <!-- Free Trial Program -->
