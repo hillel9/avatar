@@ -13,6 +13,7 @@ AND kalturaApplication = 'Avatar Videos'
 AND partnerCrmId != 'Unknown'
     AND nvp1.ovp_raw.partner.partner_name NOT LIKE '%Kino%'
     AND nvp1.ovp_raw.partner.partner_name != 'Erika Collmann'
+    AND nvp1.ovp_raw.partner.partner_name != 'Corey Peterson'
 
 GROUP BY 1, 2
 ORDER BY active_monthly_users DESC

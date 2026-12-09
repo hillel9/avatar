@@ -1,324 +1,1446 @@
 {
-  "unique_users": 419,
-  "total_videos": 838,
-  "returning_users_pct": 30,
-  "avg_videos_per_user": 2.0,
-  "daily_users": [
-    {
-      "date": "2026-09-07",
-      "count": 40
-    },
-    {
-      "date": "2026-09-14",
-      "count": 50
-    },
-    {
-      "date": "2026-09-21",
-      "count": 66
-    },
-    {
-      "date": "2026-09-28",
-      "count": 45
-    },
-    {
-      "date": "2026-10-05",
-      "count": 65
-    },
-    {
-      "date": "2026-10-12",
-      "count": 58
-    },
-    {
-      "date": "2026-10-19",
-      "count": 40
-    },
-    {
-      "date": "2026-10-26",
-      "count": 41
-    },
-    {
-      "date": "2026-11-02",
-      "count": 54
-    },
-    {
-      "date": "2026-11-09",
-      "count": 43
-    },
-    {
-      "date": "2026-11-16",
-      "count": 28
-    },
-    {
-      "date": "2026-11-23",
-      "count": 27
-    },
-    {
-      "date": "2026-11-30",
-      "count": 41
-    },
-    {
-      "date": "2026-12-07",
-      "count": 13
-    }
+  "updated_at": "Dec 8, 2026",
+  "range_order": [
+    "day",
+    "week",
+    "month",
+    "quarter"
   ],
-  "video_methods": {
-    "Narrate your presentation": 173,
-    "Generate a video on any topic": 153,
-    "Start from scratch": 281,
-    "Create session highlights": 99
-  },
-  "poc_accounts": [
-    {
-      "name": "Colorado Christian University",
-      "domain": "mediaspace.ccu.edu",
-      "active_users": 76,
-      "videos_created": 74,
-      "last_active": "2026-12-07"
+  "ranges": {
+    "day": {
+      "label": "Last day",
+      "days": 1,
+      "start": "2026-12-07",
+      "end": "2026-12-08",
+      "unique_users": 13,
+      "total_videos": 18,
+      "returning_users_pct": 8,
+      "avg_videos_per_user": 1.4,
+      "users_over_time": {
+        "day": [
+          {
+            "date": "2026-12-07",
+            "count": 12
+          },
+          {
+            "date": "2026-12-08",
+            "count": 2
+          }
+        ],
+        "week": [
+          {
+            "date": "2026-12-07",
+            "count": 13
+          }
+        ],
+        "month": [
+          {
+            "date": "2026-12-01",
+            "count": 13
+          }
+        ]
+      },
+      "video_methods": {
+        "Start from scratch": 19,
+        "Create session highlights": 6,
+        "Narrate your presentation": 3,
+        "Generate a video on any topic": 5
+      },
+      "top_accounts": [
+        {
+          "name": "Liberty University",
+          "domain": "watch.liberty.edu",
+          "active_users": 3,
+          "videos_created": 8,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "Colorado Christian University",
+          "domain": "mediaspace.ccu.edu",
+          "active_users": 2,
+          "videos_created": 1,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "Teva Testing",
+          "domain": "tevatest.mediaspace.kaltura.com",
+          "active_users": 2,
+          "videos_created": 3,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "Kaltura internal - EDU Team (1651541)",
+          "domain": "eduteam.mediaspace.kaltura.com",
+          "active_users": 1,
+          "videos_created": 2,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "McDonald's Prod",
+          "domain": "videohubstg.mcd.com",
+          "active_users": 1,
+          "videos_created": 1,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "University of Maine System",
+          "domain": "video.maine.edu",
+          "active_users": 1,
+          "videos_created": 1,
+          "last_active": "2026-12-08",
+          "env": "NVP"
+        },
+        {
+          "name": "ELM Latam",
+          "domain": "videos.elearningmedia.lat",
+          "active_users": 1,
+          "videos_created": 5,
+          "last_active": "2026-12-08",
+          "env": "NVP"
+        }
+      ],
+      "top_returning": {
+        "ELM Latam": 100,
+        "Liberty University": 0,
+        "Kaltura internal - EDU Team (1651541)": 0,
+        "McDonald's Prod": 0,
+        "University of Maine System": 0,
+        "Teva Testing": 0,
+        "Colorado Christian University": 0
+      },
+      "free_trial": {
+        "Liberty University": {
+          "active_users": 3,
+          "videos_created": 8
+        },
+        "Colorado Christian University": {
+          "active_users": 2,
+          "videos_created": 1
+        },
+        "University of Maine System": {
+          "active_users": 1,
+          "videos_created": 1
+        }
+      },
+      "free_trial_modal": {},
+      "free_trial_returning": {
+        "Colorado Christian University": 0,
+        "Liberty University": 0,
+        "University of Maine System": 0
+      },
+      "free_trial_potential": {
+        "Liberty University": 601,
+        "Colorado Christian University": 178,
+        "University of Maine System": 92,
+        "UARK": 45,
+        "Olivet Nazarene University - Production": 27,
+        "2167551 - Sask Polytech - PROD": 14,
+        "California State University, Long Beach": 5,
+        "Block , Inc.": 3,
+        "Allspring Global Investments": 1
+      }
     },
-    {
-      "name": "University of Maine System",
-      "domain": "video.maine.edu",
-      "active_users": 67,
-      "videos_created": 53,
-      "last_active": "2026-12-08"
+    "week": {
+      "label": "Last week",
+      "days": 7,
+      "start": "2026-12-01",
+      "end": "2026-12-08",
+      "unique_users": 47,
+      "total_videos": 107,
+      "returning_users_pct": 21,
+      "avg_videos_per_user": 2.3,
+      "users_over_time": {
+        "day": [
+          {
+            "date": "2026-12-01",
+            "count": 12
+          },
+          {
+            "date": "2026-12-02",
+            "count": 10
+          },
+          {
+            "date": "2026-12-03",
+            "count": 13
+          },
+          {
+            "date": "2026-12-04",
+            "count": 6
+          },
+          {
+            "date": "2026-12-05",
+            "count": 3
+          },
+          {
+            "date": "2026-12-06",
+            "count": 3
+          },
+          {
+            "date": "2026-12-07",
+            "count": 12
+          },
+          {
+            "date": "2026-12-08",
+            "count": 2
+          }
+        ],
+        "week": [
+          {
+            "date": "2026-11-30",
+            "count": 36
+          },
+          {
+            "date": "2026-12-07",
+            "count": 13
+          }
+        ],
+        "month": [
+          {
+            "date": "2026-12-01",
+            "count": 47
+          }
+        ]
+      },
+      "video_methods": {
+        "Start from scratch": 27,
+        "Narrate your presentation": 20,
+        "Generate a video on any topic": 29,
+        "Create session highlights": 14
+      },
+      "top_accounts": [
+        {
+          "name": "Liberty University",
+          "domain": "watch.liberty.edu",
+          "active_users": 9,
+          "videos_created": 10,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "University of Maine System",
+          "domain": "video.maine.edu",
+          "active_users": 9,
+          "videos_created": 3,
+          "last_active": "2026-12-08",
+          "env": "NVP"
+        },
+        {
+          "name": "Colorado Christian University",
+          "domain": "mediaspace.ccu.edu",
+          "active_users": 3,
+          "videos_created": 1,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "Teva Testing",
+          "domain": "tevatest.mediaspace.kaltura.com",
+          "active_users": 3,
+          "videos_created": 10,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "eLearning Media",
+          "domain": "kms.elearningmedia.es",
+          "active_users": 3,
+          "videos_created": 18,
+          "last_active": "2026-12-04",
+          "env": "NVP"
+        },
+        {
+          "name": "ELM Latam",
+          "domain": "videos.elearningmedia.lat",
+          "active_users": 2,
+          "videos_created": 5,
+          "last_active": "2026-12-08",
+          "env": "NVP"
+        },
+        {
+          "name": "McDonald's Prod",
+          "domain": "videohubstg.mcd.com",
+          "active_users": 1,
+          "videos_created": 1,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "Kaltura internal - EDU Team (1651541)",
+          "domain": "eduteam.mediaspace.kaltura.com",
+          "active_users": 1,
+          "videos_created": 2,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        }
+      ],
+      "top_returning": {
+        "eLearning Media": 67,
+        "ELM Latam": 50,
+        "Teva Testing": 33,
+        "University of Maine System": 0,
+        "Liberty University": 0,
+        "Colorado Christian University": 0,
+        "Kaltura internal - EDU Team (1651541)": 0,
+        "McDonald's Prod": 0
+      },
+      "free_trial": {
+        "University of Maine System": {
+          "active_users": 9,
+          "videos_created": 3
+        },
+        "Liberty University": {
+          "active_users": 9,
+          "videos_created": 10
+        },
+        "Colorado Christian University": {
+          "active_users": 3,
+          "videos_created": 1
+        }
+      },
+      "free_trial_modal": {},
+      "free_trial_returning": {
+        "University of Maine System": 0,
+        "Liberty University": 0,
+        "Colorado Christian University": 0
+      },
+      "free_trial_potential": {
+        "Liberty University": 1823,
+        "Colorado Christian University": 421,
+        "University of Maine System": 311,
+        "UARK": 251,
+        "Olivet Nazarene University - Production": 99,
+        "2167551 - Sask Polytech - PROD": 53,
+        "California State University, Long Beach": 26,
+        "Block , Inc.": 19,
+        "Allspring Global Investments": 2
+      }
     },
-    {
-      "name": "Liberty University",
-      "domain": "watch.liberty.edu",
-      "active_users": 64,
-      "videos_created": 60,
-      "last_active": "2026-12-07"
+    "month": {
+      "label": "Last month",
+      "days": 30,
+      "start": "2026-11-08",
+      "end": "2026-12-08",
+      "unique_users": 123,
+      "total_videos": 222,
+      "returning_users_pct": 26,
+      "avg_videos_per_user": 1.8,
+      "users_over_time": {
+        "day": [
+          {
+            "date": "2026-11-08",
+            "count": 5
+          },
+          {
+            "date": "2026-11-09",
+            "count": 9
+          },
+          {
+            "date": "2026-11-10",
+            "count": 8
+          },
+          {
+            "date": "2026-11-11",
+            "count": 10
+          },
+          {
+            "date": "2026-11-12",
+            "count": 5
+          },
+          {
+            "date": "2026-11-13",
+            "count": 10
+          },
+          {
+            "date": "2026-11-14",
+            "count": 2
+          },
+          {
+            "date": "2026-11-15",
+            "count": 5
+          },
+          {
+            "date": "2026-11-16",
+            "count": 7
+          },
+          {
+            "date": "2026-11-17",
+            "count": 2
+          },
+          {
+            "date": "2026-11-18",
+            "count": 5
+          },
+          {
+            "date": "2026-11-19",
+            "count": 8
+          },
+          {
+            "date": "2026-11-20",
+            "count": 2
+          },
+          {
+            "date": "2026-11-21",
+            "count": 2
+          },
+          {
+            "date": "2026-11-22",
+            "count": 7
+          },
+          {
+            "date": "2026-11-23",
+            "count": 9
+          },
+          {
+            "date": "2026-11-24",
+            "count": 8
+          },
+          {
+            "date": "2026-11-25",
+            "count": 3
+          },
+          {
+            "date": "2026-11-26",
+            "count": 2
+          },
+          {
+            "date": "2026-11-27",
+            "count": 4
+          },
+          {
+            "date": "2026-11-28",
+            "count": 1
+          },
+          {
+            "date": "2026-11-29",
+            "count": 1
+          },
+          {
+            "date": "2026-11-30",
+            "count": 9
+          },
+          {
+            "date": "2026-12-01",
+            "count": 12
+          },
+          {
+            "date": "2026-12-02",
+            "count": 10
+          },
+          {
+            "date": "2026-12-03",
+            "count": 13
+          },
+          {
+            "date": "2026-12-04",
+            "count": 6
+          },
+          {
+            "date": "2026-12-05",
+            "count": 3
+          },
+          {
+            "date": "2026-12-06",
+            "count": 3
+          },
+          {
+            "date": "2026-12-07",
+            "count": 12
+          },
+          {
+            "date": "2026-12-08",
+            "count": 2
+          }
+        ],
+        "week": [
+          {
+            "date": "2026-11-02",
+            "count": 5
+          },
+          {
+            "date": "2026-11-09",
+            "count": 43
+          },
+          {
+            "date": "2026-11-16",
+            "count": 28
+          },
+          {
+            "date": "2026-11-23",
+            "count": 27
+          },
+          {
+            "date": "2026-11-30",
+            "count": 41
+          },
+          {
+            "date": "2026-12-07",
+            "count": 13
+          }
+        ],
+        "month": [
+          {
+            "date": "2026-11-01",
+            "count": 91
+          },
+          {
+            "date": "2026-12-01",
+            "count": 47
+          }
+        ]
+      },
+      "video_methods": {
+        "Start from scratch": 84,
+        "Narrate your presentation": 61,
+        "Generate a video on any topic": 60,
+        "Create session highlights": 44
+      },
+      "top_accounts": [
+        {
+          "name": "University of Maine System",
+          "domain": "video.maine.edu",
+          "active_users": 21,
+          "videos_created": 9,
+          "last_active": "2026-12-08",
+          "env": "NVP"
+        },
+        {
+          "name": "Liberty University",
+          "domain": "watch.liberty.edu",
+          "active_users": 20,
+          "videos_created": 17,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "Colorado Christian University",
+          "domain": "mediaspace.ccu.edu",
+          "active_users": 14,
+          "videos_created": 9,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "ELM Latam",
+          "domain": "videos.elearningmedia.lat",
+          "active_users": 3,
+          "videos_created": 8,
+          "last_active": "2026-12-08",
+          "env": "NVP"
+        },
+        {
+          "name": "eLearning Media",
+          "domain": "kms.elearningmedia.es",
+          "active_users": 3,
+          "videos_created": 20,
+          "last_active": "2026-12-04",
+          "env": "NVP"
+        },
+        {
+          "name": "Teva Testing",
+          "domain": "tevatest.mediaspace.kaltura.com",
+          "active_users": 3,
+          "videos_created": 22,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "UARK",
+          "domain": "video.uark.edu",
+          "active_users": 2,
+          "videos_created": 4,
+          "last_active": "2026-11-21",
+          "env": "NVP"
+        },
+        {
+          "name": "University of Bari",
+          "domain": "2465171-1.kaf.kaltura.com",
+          "active_users": 2,
+          "videos_created": 3,
+          "last_active": "2026-11-25",
+          "env": "NVP"
+        },
+        {
+          "name": "Kaltura internal - EDU Team (1651541)",
+          "domain": "eduteam.mediaspace.kaltura.com",
+          "active_users": 2,
+          "videos_created": 3,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "Annoto",
+          "domain": "2302901.mediaspace.kaltura.com",
+          "active_users": 1,
+          "videos_created": 3,
+          "last_active": "2026-11-10",
+          "env": "NVP"
+        },
+        {
+          "name": "Mayo Clinic",
+          "domain": "1601341.mediaspace.kaltura.com",
+          "active_users": 1,
+          "videos_created": 1,
+          "last_active": "2026-11-24",
+          "env": "NVP"
+        },
+        {
+          "name": "Kaltura Learning",
+          "domain": "learning.kaltura.com",
+          "active_users": 1,
+          "videos_created": 1,
+          "last_active": "2026-11-24",
+          "env": "NVP"
+        },
+        {
+          "name": "2167551 - Sask Polytech - PROD",
+          "domain": "videos.saskpolytech.ca",
+          "active_users": 1,
+          "videos_created": 2,
+          "last_active": "2026-11-23",
+          "env": "NVP"
+        },
+        {
+          "name": "Olivet Nazarene University - Production",
+          "domain": "video.olivet.edu",
+          "active_users": 1,
+          "videos_created": 1,
+          "last_active": "2026-11-11",
+          "env": "NVP"
+        },
+        {
+          "name": "McDonald's Prod",
+          "domain": "videohubstg.mcd.com",
+          "active_users": 1,
+          "videos_created": 1,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "Kaltura Internal - EMEA SE Team",
+          "domain": "emeateam.mediaspace.kaltura.com",
+          "active_users": 1,
+          "videos_created": 4,
+          "last_active": "2026-11-16",
+          "env": "NVP"
+        },
+        {
+          "name": "Knowledge Center",
+          "domain": "4834032.mediaspace.kaltura.com",
+          "active_users": 1,
+          "videos_created": 1,
+          "last_active": "2026-11-10",
+          "env": "NVP"
+        },
+        {
+          "name": "EBRD",
+          "domain": "watch.ebrd.com",
+          "active_users": 2,
+          "videos_created": 2,
+          "last_active": "2026-11-23",
+          "env": "IRP"
+        }
+      ],
+      "top_returning": {
+        "eLearning Media": 100,
+        "Teva Testing": 67,
+        "ELM Latam": 67,
+        "Kaltura internal - EDU Team (1651541)": 50,
+        "University of Bari": 50,
+        "Liberty University": 15,
+        "Colorado Christian University": 14,
+        "University of Maine System": 5,
+        "Olivet Nazarene University - Production": 0,
+        "McDonald's Prod": 0,
+        "2167551 - Sask Polytech - PROD": 0,
+        "Kaltura Learning": 0,
+        "Mayo Clinic": 0,
+        "Annoto": 0,
+        "UARK": 0,
+        "Kaltura Internal - EMEA SE Team": 0,
+        "Knowledge Center": 0,
+        "EBRD": 0
+      },
+      "free_trial": {
+        "University of Maine System": {
+          "active_users": 21,
+          "videos_created": 9
+        },
+        "Liberty University": {
+          "active_users": 20,
+          "videos_created": 17
+        },
+        "Colorado Christian University": {
+          "active_users": 14,
+          "videos_created": 9
+        },
+        "UARK": {
+          "active_users": 2,
+          "videos_created": 4
+        },
+        "2167551 - Sask Polytech - PROD": {
+          "active_users": 1,
+          "videos_created": 2
+        },
+        "Olivet Nazarene University - Production": {
+          "active_users": 1,
+          "videos_created": 1
+        }
+      },
+      "free_trial_modal": {},
+      "free_trial_returning": {
+        "Liberty University": 15,
+        "Colorado Christian University": 14,
+        "University of Maine System": 5,
+        "Olivet Nazarene University - Production": 0,
+        "2167551 - Sask Polytech - PROD": 0,
+        "UARK": 0
+      },
+      "free_trial_potential": {
+        "Liberty University": 4879,
+        "Colorado Christian University": 1036,
+        "University of Maine System": 694,
+        "UARK": 583,
+        "Olivet Nazarene University - Production": 205,
+        "2167551 - Sask Polytech - PROD": 180,
+        "Block , Inc.": 70,
+        "California State University, Long Beach": 46,
+        "Allspring Global Investments": 4
+      }
     },
-    {
-      "name": "Olivet Nazarene University - Production",
-      "domain": "video.olivet.edu",
-      "active_users": 10,
-      "videos_created": 2,
-      "last_active": "2026-11-11"
-    },
-    {
-      "name": "UARK",
-      "domain": "video.uark.edu",
-      "active_users": 10,
-      "videos_created": 4,
-      "last_active": "2026-11-21"
-    },
-    {
-      "name": "Kaltura internal - EDU Team (1651541)",
-      "domain": "eduteam.mediaspace.kaltura.com",
-      "active_users": 6,
-      "videos_created": 14,
-      "last_active": "2026-12-07"
-    },
-    {
-      "name": "eLearning Media",
-      "domain": "kms.elearningmedia.es",
-      "active_users": 4,
-      "videos_created": 28,
-      "last_active": "2026-12-04"
-    },
-    {
-      "name": "ELM Latam",
-      "domain": "videos.elearningmedia.lat",
-      "active_users": 3,
-      "videos_created": 8,
-      "last_active": "2026-12-08"
-    },
-    {
-      "name": "Kaltura Internal - EMEA SE Team",
-      "domain": "emeateam.mediaspace.kaltura.com",
-      "active_users": 3,
-      "videos_created": 8,
-      "last_active": "2026-11-16"
-    },
-    {
-      "name": "Teva Testing",
-      "domain": "tevatest.mediaspace.kaltura.com",
-      "active_users": 3,
-      "videos_created": 22,
-      "last_active": "2026-12-07"
-    },
-    {
-      "name": "Roche STAGE",
-      "domain": "rochestreamingdev.mediaspace.kaltura.com",
-      "active_users": 3,
-      "videos_created": 3,
-      "last_active": "2026-11-05"
-    },
-    {
-      "name": "EY - Sandbox",
-      "domain": "eysandbox.mediaspace.kaltura.com",
-      "active_users": 2,
-      "videos_created": 3,
-      "last_active": "2026-10-02"
-    },
-    {
-      "name": "2167551 - Sask Polytech - PROD",
-      "domain": "videos.saskpolytech.ca",
-      "active_users": 2,
-      "videos_created": 3,
-      "last_active": "2026-11-23"
-    },
-    {
-      "name": "Roche Learning PROD",
-      "domain": "learnmedia-stg.roche.com",
-      "active_users": 2,
-      "videos_created": 9,
-      "last_active": "2026-11-06"
-    },
-    {
-      "name": "Annoto",
-      "domain": "2302901.mediaspace.kaltura.com",
-      "active_users": 2,
-      "videos_created": 5,
-      "last_active": "2026-11-10"
-    },
-    {
-      "name": "University of Bari",
-      "domain": "2465171-1.kaf.kaltura.com",
-      "active_users": 2,
-      "videos_created": 3,
-      "last_active": "2026-11-25"
-    },
-    {
-      "name": "Ben's Sandbox",
-      "domain": "benssandbox.mediaspace.kaltura.com",
-      "active_users": 1,
-      "videos_created": 4,
-      "last_active": "2026-11-02"
-    },
-    {
-      "name": "Corey Peterson",
-      "domain": "4571213.mediaspace.kaltura.com",
-      "active_users": 1,
-      "videos_created": 5,
-      "last_active": "2026-12-01"
-    },
-    {
-      "name": "Kaltura Learning",
-      "domain": "learning.kaltura.com",
-      "active_users": 1,
-      "videos_created": 3,
-      "last_active": "2026-11-24"
-    },
-    {
-      "name": "Mayo Clinic",
-      "domain": "1601341.mediaspace.kaltura.com",
-      "active_users": 1,
-      "videos_created": 4,
-      "last_active": "2026-11-24"
-    },
-    {
-      "name": "EBRD",
-      "domain": "watch.ebrd.com",
-      "active_users": 3,
-      "videos_created": 6,
-      "last_active": "2026-11-23"
-    },
-    {
-      "name": "Loreal Test (EU)",
-      "domain": "332.mediaspace.eu.kaltura.com",
-      "active_users": 1,
-      "videos_created": 3,
-      "last_active": "2026-09-24"
-    },
-    {
-      "name": "KAF VPaaS Demo",
-      "domain": "media.jbs.cam.ac.uk",
-      "active_users": 1,
-      "videos_created": 1,
-      "last_active": "2026-10-15"
+    "quarter": {
+      "label": "Last 3 months",
+      "days": 92,
+      "start": "2026-09-07",
+      "end": "2026-12-08",
+      "unique_users": 419,
+      "total_videos": 838,
+      "returning_users_pct": 30,
+      "avg_videos_per_user": 2.0,
+      "users_over_time": {
+        "day": [
+          {
+            "date": "2026-09-07",
+            "count": 10
+          },
+          {
+            "date": "2026-09-08",
+            "count": 12
+          },
+          {
+            "date": "2026-09-09",
+            "count": 9
+          },
+          {
+            "date": "2026-09-10",
+            "count": 8
+          },
+          {
+            "date": "2026-09-11",
+            "count": 8
+          },
+          {
+            "date": "2026-09-12",
+            "count": 4
+          },
+          {
+            "date": "2026-09-13",
+            "count": 2
+          },
+          {
+            "date": "2026-09-14",
+            "count": 11
+          },
+          {
+            "date": "2026-09-15",
+            "count": 14
+          },
+          {
+            "date": "2026-09-16",
+            "count": 17
+          },
+          {
+            "date": "2026-09-17",
+            "count": 14
+          },
+          {
+            "date": "2026-09-18",
+            "count": 9
+          },
+          {
+            "date": "2026-09-19",
+            "count": 2
+          },
+          {
+            "date": "2026-09-20",
+            "count": 3
+          },
+          {
+            "date": "2026-09-21",
+            "count": 15
+          },
+          {
+            "date": "2026-09-22",
+            "count": 14
+          },
+          {
+            "date": "2026-09-23",
+            "count": 21
+          },
+          {
+            "date": "2026-09-24",
+            "count": 17
+          },
+          {
+            "date": "2026-09-25",
+            "count": 7
+          },
+          {
+            "date": "2026-09-26",
+            "count": 2
+          },
+          {
+            "date": "2026-09-27",
+            "count": 9
+          },
+          {
+            "date": "2026-09-28",
+            "count": 12
+          },
+          {
+            "date": "2026-09-29",
+            "count": 6
+          },
+          {
+            "date": "2026-09-30",
+            "count": 10
+          },
+          {
+            "date": "2026-10-01",
+            "count": 12
+          },
+          {
+            "date": "2026-10-02",
+            "count": 13
+          },
+          {
+            "date": "2026-10-03",
+            "count": 3
+          },
+          {
+            "date": "2026-10-04",
+            "count": 2
+          },
+          {
+            "date": "2026-10-05",
+            "count": 15
+          },
+          {
+            "date": "2026-10-06",
+            "count": 16
+          },
+          {
+            "date": "2026-10-07",
+            "count": 12
+          },
+          {
+            "date": "2026-10-08",
+            "count": 19
+          },
+          {
+            "date": "2026-10-09",
+            "count": 10
+          },
+          {
+            "date": "2026-10-10",
+            "count": 2
+          },
+          {
+            "date": "2026-10-11",
+            "count": 9
+          },
+          {
+            "date": "2026-10-12",
+            "count": 13
+          },
+          {
+            "date": "2026-10-13",
+            "count": 9
+          },
+          {
+            "date": "2026-10-14",
+            "count": 16
+          },
+          {
+            "date": "2026-10-15",
+            "count": 14
+          },
+          {
+            "date": "2026-10-16",
+            "count": 12
+          },
+          {
+            "date": "2026-10-17",
+            "count": 2
+          },
+          {
+            "date": "2026-10-18",
+            "count": 5
+          },
+          {
+            "date": "2026-10-19",
+            "count": 11
+          },
+          {
+            "date": "2026-10-20",
+            "count": 9
+          },
+          {
+            "date": "2026-10-21",
+            "count": 9
+          },
+          {
+            "date": "2026-10-22",
+            "count": 9
+          },
+          {
+            "date": "2026-10-23",
+            "count": 3
+          },
+          {
+            "date": "2026-10-24",
+            "count": 3
+          },
+          {
+            "date": "2026-10-25",
+            "count": 3
+          },
+          {
+            "date": "2026-10-26",
+            "count": 9
+          },
+          {
+            "date": "2026-10-27",
+            "count": 9
+          },
+          {
+            "date": "2026-10-28",
+            "count": 8
+          },
+          {
+            "date": "2026-10-29",
+            "count": 12
+          },
+          {
+            "date": "2026-10-30",
+            "count": 4
+          },
+          {
+            "date": "2026-10-31",
+            "count": 1
+          },
+          {
+            "date": "2026-11-01",
+            "count": 6
+          },
+          {
+            "date": "2026-11-02",
+            "count": 16
+          },
+          {
+            "date": "2026-11-03",
+            "count": 13
+          },
+          {
+            "date": "2026-11-04",
+            "count": 11
+          },
+          {
+            "date": "2026-11-05",
+            "count": 13
+          },
+          {
+            "date": "2026-11-06",
+            "count": 7
+          },
+          {
+            "date": "2026-11-07",
+            "count": 3
+          },
+          {
+            "date": "2026-11-08",
+            "count": 5
+          },
+          {
+            "date": "2026-11-09",
+            "count": 9
+          },
+          {
+            "date": "2026-11-10",
+            "count": 8
+          },
+          {
+            "date": "2026-11-11",
+            "count": 10
+          },
+          {
+            "date": "2026-11-12",
+            "count": 5
+          },
+          {
+            "date": "2026-11-13",
+            "count": 10
+          },
+          {
+            "date": "2026-11-14",
+            "count": 2
+          },
+          {
+            "date": "2026-11-15",
+            "count": 5
+          },
+          {
+            "date": "2026-11-16",
+            "count": 7
+          },
+          {
+            "date": "2026-11-17",
+            "count": 2
+          },
+          {
+            "date": "2026-11-18",
+            "count": 5
+          },
+          {
+            "date": "2026-11-19",
+            "count": 8
+          },
+          {
+            "date": "2026-11-20",
+            "count": 2
+          },
+          {
+            "date": "2026-11-21",
+            "count": 2
+          },
+          {
+            "date": "2026-11-22",
+            "count": 7
+          },
+          {
+            "date": "2026-11-23",
+            "count": 9
+          },
+          {
+            "date": "2026-11-24",
+            "count": 8
+          },
+          {
+            "date": "2026-11-25",
+            "count": 3
+          },
+          {
+            "date": "2026-11-26",
+            "count": 2
+          },
+          {
+            "date": "2026-11-27",
+            "count": 4
+          },
+          {
+            "date": "2026-11-28",
+            "count": 1
+          },
+          {
+            "date": "2026-11-29",
+            "count": 1
+          },
+          {
+            "date": "2026-11-30",
+            "count": 9
+          },
+          {
+            "date": "2026-12-01",
+            "count": 12
+          },
+          {
+            "date": "2026-12-02",
+            "count": 10
+          },
+          {
+            "date": "2026-12-03",
+            "count": 13
+          },
+          {
+            "date": "2026-12-04",
+            "count": 6
+          },
+          {
+            "date": "2026-12-05",
+            "count": 3
+          },
+          {
+            "date": "2026-12-06",
+            "count": 3
+          },
+          {
+            "date": "2026-12-07",
+            "count": 12
+          },
+          {
+            "date": "2026-12-08",
+            "count": 2
+          }
+        ],
+        "week": [
+          {
+            "date": "2026-09-07",
+            "count": 40
+          },
+          {
+            "date": "2026-09-14",
+            "count": 50
+          },
+          {
+            "date": "2026-09-21",
+            "count": 66
+          },
+          {
+            "date": "2026-09-28",
+            "count": 45
+          },
+          {
+            "date": "2026-10-05",
+            "count": 65
+          },
+          {
+            "date": "2026-10-12",
+            "count": 58
+          },
+          {
+            "date": "2026-10-19",
+            "count": 40
+          },
+          {
+            "date": "2026-10-26",
+            "count": 41
+          },
+          {
+            "date": "2026-11-02",
+            "count": 54
+          },
+          {
+            "date": "2026-11-09",
+            "count": 43
+          },
+          {
+            "date": "2026-11-16",
+            "count": 28
+          },
+          {
+            "date": "2026-11-23",
+            "count": 27
+          },
+          {
+            "date": "2026-11-30",
+            "count": 41
+          },
+          {
+            "date": "2026-12-07",
+            "count": 13
+          }
+        ],
+        "month": [
+          {
+            "date": "2026-09-01",
+            "count": 142
+          },
+          {
+            "date": "2026-10-01",
+            "count": 183
+          },
+          {
+            "date": "2026-11-01",
+            "count": 140
+          },
+          {
+            "date": "2026-12-01",
+            "count": 47
+          }
+        ]
+      },
+      "video_methods": {
+        "Start from scratch": 282,
+        "Narrate your presentation": 171,
+        "Generate a video on any topic": 153,
+        "Create session highlights": 101
+      },
+      "top_accounts": [
+        {
+          "name": "Colorado Christian University",
+          "domain": "mediaspace.ccu.edu",
+          "active_users": 76,
+          "videos_created": 74,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "University of Maine System",
+          "domain": "video.maine.edu",
+          "active_users": 67,
+          "videos_created": 53,
+          "last_active": "2026-12-08",
+          "env": "NVP"
+        },
+        {
+          "name": "Liberty University",
+          "domain": "watch.liberty.edu",
+          "active_users": 64,
+          "videos_created": 60,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "UARK",
+          "domain": "video.uark.edu",
+          "active_users": 10,
+          "videos_created": 4,
+          "last_active": "2026-11-21",
+          "env": "NVP"
+        },
+        {
+          "name": "Olivet Nazarene University - Production",
+          "domain": "video.olivet.edu",
+          "active_users": 10,
+          "videos_created": 2,
+          "last_active": "2026-11-11",
+          "env": "NVP"
+        },
+        {
+          "name": "Kaltura internal - EDU Team (1651541)",
+          "domain": "eduteam.mediaspace.kaltura.com",
+          "active_users": 6,
+          "videos_created": 14,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "eLearning Media",
+          "domain": "kms.elearningmedia.es",
+          "active_users": 4,
+          "videos_created": 28,
+          "last_active": "2026-12-04",
+          "env": "NVP"
+        },
+        {
+          "name": "Teva Testing",
+          "domain": "tevatest.mediaspace.kaltura.com",
+          "active_users": 3,
+          "videos_created": 22,
+          "last_active": "2026-12-07",
+          "env": "NVP"
+        },
+        {
+          "name": "Kaltura Internal - EMEA SE Team",
+          "domain": "emeateam.mediaspace.kaltura.com",
+          "active_users": 3,
+          "videos_created": 8,
+          "last_active": "2026-11-16",
+          "env": "NVP"
+        },
+        {
+          "name": "Roche STAGE",
+          "domain": "rochestreamingdev.mediaspace.kaltura.com",
+          "active_users": 3,
+          "videos_created": 3,
+          "last_active": "2026-11-05",
+          "env": "NVP"
+        },
+        {
+          "name": "ELM Latam",
+          "domain": "videos.elearningmedia.lat",
+          "active_users": 3,
+          "videos_created": 8,
+          "last_active": "2026-12-08",
+          "env": "NVP"
+        },
+        {
+          "name": "Annoto",
+          "domain": "2302901.mediaspace.kaltura.com",
+          "active_users": 2,
+          "videos_created": 5,
+          "last_active": "2026-11-10",
+          "env": "NVP"
+        },
+        {
+          "name": "2167551 - Sask Polytech - PROD",
+          "domain": "videos.saskpolytech.ca",
+          "active_users": 2,
+          "videos_created": 3,
+          "last_active": "2026-11-23",
+          "env": "NVP"
+        },
+        {
+          "name": "Roche Learning PROD",
+          "domain": "learnmedia-stg.roche.com",
+          "active_users": 2,
+          "videos_created": 9,
+          "last_active": "2026-11-06",
+          "env": "NVP"
+        },
+        {
+          "name": "University of Bari",
+          "domain": "2465171-1.kaf.kaltura.com",
+          "active_users": 2,
+          "videos_created": 3,
+          "last_active": "2026-11-25",
+          "env": "NVP"
+        },
+        {
+          "name": "EY - Sandbox",
+          "domain": "eysandbox.mediaspace.kaltura.com",
+          "active_users": 2,
+          "videos_created": 3,
+          "last_active": "2026-10-02",
+          "env": "NVP"
+        },
+        {
+          "name": "Ben's Sandbox",
+          "domain": "benssandbox.mediaspace.kaltura.com",
+          "active_users": 1,
+          "videos_created": 4,
+          "last_active": "2026-11-02",
+          "env": "NVP"
+        },
+        {
+          "name": "GE Aerospace Trial",
+          "domain": "geaerospace.mediaspace.kaltura.com",
+          "active_users": 1,
+          "videos_created": 3,
+          "last_active": "2026-09-24",
+          "env": "NVP"
+        },
+        {
+          "name": "Kaltura Learning",
+          "domain": "learning.kaltura.com",
+          "active_users": 1,
+          "videos_created": 3,
+          "last_active": "2026-11-24",
+          "env": "NVP"
+        },
+        {
+          "name": "Knowledge Center",
+          "domain": "4834032.mediaspace.kaltura.com",
+          "active_users": 1,
+          "videos_created": 5,
+          "last_active": "2026-11-10",
+          "env": "NVP"
+        },
+        {
+          "name": "EBRD",
+          "domain": "watch.ebrd.com",
+          "active_users": 3,
+          "videos_created": 6,
+          "last_active": "2026-11-23",
+          "env": "IRP"
+        },
+        {
+          "name": "Loreal Test (EU)",
+          "domain": "332.mediaspace.eu.kaltura.com",
+          "active_users": 1,
+          "videos_created": 3,
+          "last_active": "2026-09-24",
+          "env": "IRP"
+        },
+        {
+          "name": "KAF VPaaS Demo",
+          "domain": "media.jbs.cam.ac.uk",
+          "active_users": 1,
+          "videos_created": 1,
+          "last_active": "2026-10-15",
+          "env": "IRP"
+        }
+      ],
+      "top_returning": {
+        "Kaltura Internal - EDU Solutions Engineering (4300033)": 100,
+        "Mayo Clinic": 100,
+        "Knowledge Center": 100,
+        "Kaltura internal - EDU Team (1651541)": 83,
+        "Teva Testing": 67,
+        "ELM Latam": 67,
+        "eLearning Media": 60,
+        "University of Bari": 50,
+        "Annoto": 50,
+        "Roche Learning PROD": 50,
+        "Roche STAGE": 33,
+        "Colorado Christian University": 13,
+        "Liberty University": 11,
+        "University of Maine System": 10,
+        "Kaltura Internal - EMEA SE Team": 0,
+        "UARK": 0,
+        "SAP Media Share": 0,
+        "Olivet Nazarene University - Production": 0,
+        "2167551 - Sask Polytech - PROD": 0,
+        "EY - Sandbox": 0,
+        "EBRD": 33,
+        "KAF VPaaS Demo": 0,
+        "Loreal Test (EU)": 0
+      },
+      "free_trial": {
+        "Colorado Christian University": {
+          "active_users": 76,
+          "videos_created": 74
+        },
+        "University of Maine System": {
+          "active_users": 67,
+          "videos_created": 53
+        },
+        "Liberty University": {
+          "active_users": 64,
+          "videos_created": 60
+        },
+        "UARK": {
+          "active_users": 10,
+          "videos_created": 4
+        },
+        "Olivet Nazarene University - Production": {
+          "active_users": 10,
+          "videos_created": 2
+        },
+        "2167551 - Sask Polytech - PROD": {
+          "active_users": 2,
+          "videos_created": 3
+        },
+        "California State University, Long Beach": {
+          "active_users": 1,
+          "videos_created": 1
+        }
+      },
+      "free_trial_modal": {},
+      "free_trial_returning": {
+        "Colorado Christian University": 13,
+        "Liberty University": 11,
+        "University of Maine System": 10,
+        "UARK": 0,
+        "Olivet Nazarene University - Production": 0,
+        "2167551 - Sask Polytech - PROD": 0,
+        "California State University, Long Beach": 0
+      },
+      "free_trial_potential": {
+        "Liberty University": 12443,
+        "Colorado Christian University": 2425,
+        "University of Maine System": 1451,
+        "UARK": 1120,
+        "2167551 - Sask Polytech - PROD": 497,
+        "Olivet Nazarene University - Production": 490,
+        "Block , Inc.": 192,
+        "California State University, Long Beach": 101,
+        "Allspring Global Investments": 6
+      }
     }
-  ],
-  "poc_returning": {
-    "Kaltura Learning": 100,
-    "Kaltura Internal - EDU Solutions Engineering (4300033)": 100,
-    "Ben's Sandbox": 100,
-    "Kaltura internal - EDU Team (1651541)": 83,
-    "Teva Testing": 67,
-    "ELM Latam": 67,
-    "eLearning Media": 60,
-    "University of Bari": 50,
-    "Roche Learning PROD": 50,
-    "Annoto": 50,
-    "Roche STAGE": 33,
-    "Colorado Christian University": 13,
-    "Liberty University": 11,
-    "University of Maine System": 10,
-    "2167551 - Sask Polytech - PROD": 0,
-    "Kaltura Internal - EMEA SE Team": 0,
-    "UARK": 0,
-    "Olivet Nazarene University - Production": 0,
-    "EY - Sandbox": 0,
-    "Ayanna Jarvis": 0,
-    "EBRD": 33,
-    "KAF VPaaS Demo": 0,
-    "Loreal Test (EU)": 0
-  },
-  "free_trial": [
-    {
-      "name": "Colorado Christian University",
-      "domain": "mediaspace.ccu.edu",
-      "active_users": 76,
-      "videos_created": 74
-    },
-    {
-      "name": "University of Maine System",
-      "domain": "video.maine.edu",
-      "active_users": 67,
-      "videos_created": 53
-    },
-    {
-      "name": "Liberty University",
-      "domain": "watch.liberty.edu",
-      "active_users": 64,
-      "videos_created": 60
-    },
-    {
-      "name": "UARK",
-      "domain": "video.uark.edu",
-      "active_users": 10,
-      "videos_created": 4
-    },
-    {
-      "name": "Olivet Nazarene University - Production",
-      "domain": "video.olivet.edu",
-      "active_users": 10,
-      "videos_created": 2
-    },
-    {
-      "name": "2167551 - Sask Polytech - PROD",
-      "domain": "videos.saskpolytech.ca",
-      "active_users": 2,
-      "videos_created": 3
-    },
-    {
-      "name": "California State University, Long Beach",
-      "domain": "csulb.mediaspace.kaltura.com",
-      "active_users": 1,
-      "videos_created": 1
-    }
-  ],
-  "free_trial_modal": {},
-  "free_trial_returning": {
-    "Colorado Christian University": 13,
-    "Liberty University": 11,
-    "University of Maine System": 10,
-    "2167551 - Sask Polytech - PROD": 0,
-    "UARK": 0,
-    "Olivet Nazarene University - Production": 0,
-    "California State University, Long Beach": 0
-  },
-  "free_trial_potential": {
-    "Liberty University": 12443,
-    "Colorado Christian University": 2425,
-    "University of Maine System": 1451,
-    "UARK": 1120,
-    "2167551 - Sask Polytech - PROD": 497,
-    "Olivet Nazarene University - Production": 490,
-    "Block , Inc.": 192,
-    "California State University, Long Beach": 101,
-    "Allspring Global Investments": 6
-  },
-  "updated_at": "Dec 8, 2026"
+  }
 }

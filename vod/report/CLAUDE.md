@@ -35,7 +35,9 @@ This file contains business data not available in Databricks. Update manually as
 
 ## Report Update Workflow
 
-1. Run `./update_report.sh` — fetches fresh data from Databricks
-2. Tell Claude "update the report" — it reads `data.json` + this file and updates `index.html`
+1. Run `./update_report.sh` — runs every query once per date range (last day, week, month, 3 months), writes `data.json`, and embeds it in `index.html` (between the `DATA:BEGIN` / `DATA:END` markers). The page renders all sections from that data, and the Date range filter at the top switches between ranges.
+2. Only ask Claude to "update the report" for layout or wording changes — numbers no longer need manual updating.
+
+Every query must use `INTERVAL '92 days'`; `fetch_data.py` replaces it with each range's length.
 
 Queries are stored in `queries/` folder. Databricks warehouse: `ccae3439c77a865d` (explorers - nvp).

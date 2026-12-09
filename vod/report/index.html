@@ -582,14 +582,20 @@
   <!-- Header -->
   <div class="header" style="display:flex;align-items:center;justify-content:space-between;">
     <h1>Avatar Videos Report</h1>
-    <span style="font-size:13px;color:#9e9e9e;font-weight:400;">Updated Dec 8, 2026</span>
+    <span id="updatedAt" style="font-size:13px;color:#9e9e9e;font-weight:400;"></span>
+  </div>
+
+  <!-- Date range filter -->
+  <div style="display:flex;align-items:center;gap:12px;margin:-8px 0 28px;">
+    <span style="font-size:13px;font-weight:600;color:#616161;">Date range</span>
+    <span id="rangeFilter" role="group" aria-label="Date range" style="display:inline-flex;"></span>
   </div>
 
   <!-- Section: Snapshot -->
   <div style="margin-bottom:20px;">
     <h2 style="font-size:18px;font-weight:500;color:#424242;display:flex;align-items:center;gap:10px;">
       Snapshot of All Accounts
-      <span style="background:#e3f2fd;color:#1565c0;font-size:12px;font-weight:600;padding:4px 12px;border-radius:12px;">Last 3 months &middot; Sep 7 – Dec 8</span>
+      <span style="background:#e3f2fd;color:#1565c0;font-size:12px;font-weight:600;padding:4px 12px;border-radius:12px;" class="range-badge"></span>
     </h2>
   </div>
 
@@ -597,150 +603,44 @@
   <div class="kpi-grid">
     <div class="kpi-card">
       <div class="label">Unique Users</div>
-      <div class="value">419</div>
+      <div class="value" id="kpiUsers"></div>
     </div>
     <div class="kpi-card" style="overflow:visible;z-index:2;">
       <div class="label" style="display:flex;align-items:center;gap:4px;">Avatar Video Projects <span class="tooltip-wrap"><svg xmlns="http://www.w3.org/2000/svg" height="16px" viewBox="0 -960 960 960" width="16px" fill="#9e9e9e" style="vertical-align:middle;cursor:help;"><path d="M513.5-254.5Q528-269 528-290t-14.5-35.5Q499-340 478-340t-35.5 14.5Q428-311 428-290t14.5 35.5Q457-240 478-240t35.5-14.5ZM442-394h74q0-33 7.5-52t42.5-52q26-26 41-49.5t15-56.5q0-56-41-86t-97-30q-57 0-92.5 30T342-618l66 26q5-18 22.5-39t53.5-21q32 0 48 17.5t16 38.5q0 20-12 37.5T506-526q-44 39-54 59t-10 73Zm38 314q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg><span class="tooltip-text" style="text-transform:none;letter-spacing:0;font-weight:400;bottom:auto;top:calc(100% + 8px);right:auto;left:-140px;width:260px;">Counts Avatar Video projects that were opened in the app, not finished generated videos. A project is counted even if no video was generated from it.</span></span></div>
-      <div class="value">838</div>
+      <div class="value" id="kpiProjects"></div>
     </div>
     <div class="kpi-card">
       <div class="label">Avg. Videos per User</div>
-      <div class="value">2.0</div>
+      <div class="value" id="kpiAvg"></div>
     </div>
     <div class="kpi-card">
       <div class="label">Returning Users</div>
-      <div class="value">30%</div>
+      <div class="value" id="kpiReturning"></div>
     </div>
   </div>
 
   <!-- Unique Users Over Time -->
   <div class="panel table-panel" style="margin-top: 24px;">
-    <h2><span class="dot" style="background:#1565c0"></span>Weekly Unique Users</h2>
-    <p style="font-size:13px;color:#757575;margin:-4px 0 12px;">Distinct users per week (weeks start Monday). The last week (Dec 7) is still in progress.</p>
+    <h2 style="display:flex;align-items:center;"><span class="dot" style="background:#1565c0"></span><span id="usersChartTitle">Weekly Unique Users</span>
+      <span id="periodToggle" role="group" aria-label="Period" style="margin-left:auto;display:inline-flex;">
+        <button type="button" data-period="day" style="border:1px solid #e0e0e0;background:#fff;color:#424242;font-size:12px;font-weight:600;padding:4px 12px;cursor:pointer;border-radius:6px 0 0 6px;">Day</button>
+        <button type="button" data-period="week" style="border:1px solid #e0e0e0;background:#fff;color:#424242;font-size:12px;font-weight:600;padding:4px 12px;cursor:pointer;border-left:none;border-right:none;">Week</button>
+        <button type="button" data-period="month" style="border:1px solid #e0e0e0;background:#fff;color:#424242;font-size:12px;font-weight:600;padding:4px 12px;cursor:pointer;border-radius:0 6px 6px 0;">Month</button>
+      </span>
+    </h2>
+    <p id="usersChartNote" style="font-size:13px;color:#757575;margin:-4px 0 12px;"></p>
     <div style="width:100%;overflow-x:auto;">
       <canvas id="usersChart" style="width:100%;height:180px;"></canvas>
     </div>
   </div>
 
-  <script>
-  (function() {
-    const canvas = document.getElementById('usersChart');
-    const ctx = canvas.getContext('2d');
-    const dpr = window.devicePixelRatio || 1;
-
-    const data = [
-      {date:'Sep 7',value:40},
-      {date:'Sep 14',value:50},
-      {date:'Sep 21',value:66},
-      {date:'Sep 28',value:45},
-      {date:'Oct 5',value:65},
-      {date:'Oct 12',value:58},
-      {date:'Oct 19',value:40},
-      {date:'Oct 26',value:41},
-      {date:'Nov 2',value:54},
-      {date:'Nov 9',value:43},
-      {date:'Nov 16',value:28},
-      {date:'Nov 23',value:27},
-      {date:'Nov 30',value:41},
-      {date:'Dec 7',value:13}
-    ];
-
-    function draw() {
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.scale(dpr, dpr);
-
-      const w = rect.width;
-      const h = rect.height;
-      const pad = {top:20, right:20, bottom:50, left:40};
-      const chartW = w - pad.left - pad.right;
-      const chartH = h - pad.top - pad.bottom;
-
-      const step = 20;
-      const maxVal = Math.ceil(Math.max(...data.map(d => d.value)) / step) * step;
-      const stepX = chartW / (data.length - 1);
-
-      ctx.clearRect(0, 0, w, h);
-
-      // Grid lines
-      ctx.strokeStyle = '#eee';
-      ctx.lineWidth = 1;
-      for (let i = 0; i <= 4; i++) {
-        const y = pad.top + chartH - (chartH * (i * maxVal / 4) / maxVal);
-        ctx.beginPath();
-        ctx.moveTo(pad.left, y);
-        ctx.lineTo(pad.left + chartW, y);
-        ctx.stroke();
-        ctx.fillStyle = '#999';
-        ctx.font = '11px -apple-system, sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillText(i * maxVal / 4, pad.left - 8, y + 4);
-      }
-
-      // Area fill
-      ctx.beginPath();
-      data.forEach((d, i) => {
-        const x = pad.left + i * stepX;
-        const y = pad.top + chartH - (chartH * d.value / maxVal);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.lineTo(pad.left + (data.length - 1) * stepX, pad.top + chartH);
-      ctx.lineTo(pad.left, pad.top + chartH);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(21, 101, 192, 0.08)';
-      ctx.fill();
-
-      // Line
-      ctx.beginPath();
-      data.forEach((d, i) => {
-        const x = pad.left + i * stepX;
-        const y = pad.top + chartH - (chartH * d.value / maxVal);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.strokeStyle = '#1565c0';
-      ctx.lineWidth = 2.5;
-      ctx.lineJoin = 'round';
-      ctx.stroke();
-
-      // Dots
-      data.forEach((d, i) => {
-        const x = pad.left + i * stepX;
-        const y = pad.top + chartH - (chartH * d.value / maxVal);
-        ctx.beginPath();
-        ctx.arc(x, y, 3, 0, Math.PI * 2);
-        ctx.fillStyle = '#1565c0';
-        ctx.fill();
-      });
-
-      // X-axis labels
-      ctx.fillStyle = '#999';
-      ctx.font = '10px -apple-system, sans-serif';
-      ctx.textAlign = 'center';
-      data.forEach((d, i) => {
-        if (true) {
-          const x = pad.left + i * stepX;
-          ctx.save();
-          ctx.translate(x, pad.top + chartH + 16);
-          ctx.rotate(-0.4);
-          ctx.fillText(d.date, 0, 0);
-          ctx.restore();
-        }
-      });
-    }
-
-    draw();
-    window.addEventListener('resize', draw);
-  })();
-  </script>
+  
 
   <!-- Section: Account Activity -->
   <div style="margin-bottom:20px;margin-top:36px;">
     <h2 style="font-size:18px;font-weight:500;color:#424242;display:flex;align-items:center;gap:10px;">
       Account Activity
-      <span style="background:#f3e5f5;color:#7b1fa2;font-size:12px;font-weight:600;padding:4px 12px;border-radius:12px;">Last 3 months &middot; Sep 7 – Dec 8</span>
+      <span style="background:#f3e5f5;color:#7b1fa2;font-size:12px;font-weight:600;padding:4px 12px;border-radius:12px;" class="range-badge"></span>
     </h2>
   </div>
 
@@ -748,9 +648,9 @@
   <div class="panel" style="margin-bottom:24px;">
     <h2>
       Top 20 Active Accounts
-      <span style="background:#e3f2fd;color:#1565c0;font-size:12px;font-weight:700;padding:2px 10px;border-radius:12px;margin-left:auto;">23</span>
+      <span style="background:#e3f2fd;color:#1565c0;font-size:12px;font-weight:700;padding:2px 10px;border-radius:12px;margin-left:auto;" id="topCount"></span>
     </h2>
-    <p style="font-size:14px;color:#616161;margin-bottom:20px;line-height:1.5;">The 20 accounts with the most active Avatar Videos users in the last 3 months on NVP, plus the active accounts on IRP (marked). Kino (Kaltura's internal video hub) is excluded; other internal and test accounts are included. Active = used the app in the last 30 days.</p>
+    <p style="font-size:14px;color:#616161;margin-bottom:20px;line-height:1.5;">The 20 accounts with the most active Avatar Videos users in the selected period (<span class="range-phrase"></span>) on NVP, plus the active accounts on IRP (marked). Kino (Kaltura's internal video hub) is excluded; other internal and test accounts are included. Active = used the app in the 30 days before the report date.</p>
     <table id="topAccountsTable" style="width:100%;border-collapse:collapse;font-size:14px;">
       <thead>
         <tr style="border-bottom:2px solid #e0e0e0;text-align:left;">
@@ -762,192 +662,7 @@
           <th style="padding:10px 12px;font-weight:600;color:#616161;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">Status</th>
         </tr>
       </thead>
-      <tbody>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Colorado Christian University</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">76</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">13%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">74</td>
-          <td style="padding:12px;color:#616161;">Dec 7</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">University of Maine System</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">67</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">10%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">53</td>
-          <td style="padding:12px;color:#616161;">Dec 8</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Liberty University</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">64</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">11%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">60</td>
-          <td style="padding:12px;color:#616161;">Dec 7</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">UARK</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">10</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">4</td>
-          <td style="padding:12px;color:#616161;">Nov 21</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Olivet Nazarene University - Production</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">10</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">2</td>
-          <td style="padding:12px;color:#616161;">Nov 11</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Kaltura internal - EDU Team (1651541)</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">6</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">83%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">14</td>
-          <td style="padding:12px;color:#616161;">Dec 7</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">eLearning Media</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">4</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">60%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">28</td>
-          <td style="padding:12px;color:#616161;">Dec 4</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Teva Testing</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">3</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">67%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">22</td>
-          <td style="padding:12px;color:#616161;">Dec 7</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">ELM Latam</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">3</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">67%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">8</td>
-          <td style="padding:12px;color:#616161;">Dec 8</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Kaltura Internal - EMEA SE Team</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">3</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">8</td>
-          <td style="padding:12px;color:#616161;">Nov 16</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">EBRD <span style="background:#eceff1;color:#546e7a;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;margin-left:6px;">IRP</span></td>
-          <td style="padding:12px;font-weight:700;color:#424242;">3</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">33%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">6</td>
-          <td style="padding:12px;color:#616161;">Nov 23</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Roche STAGE</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">3</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">33%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">3</td>
-          <td style="padding:12px;color:#616161;">Nov 5</td>
-          <td style="padding:12px;"><span style="background:#fff3e0;color:#e65100;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Inactive</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Roche Learning PROD</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">2</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">50%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">9</td>
-          <td style="padding:12px;color:#616161;">Nov 6</td>
-          <td style="padding:12px;"><span style="background:#fff3e0;color:#e65100;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Inactive</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Annoto</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">2</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">50%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">5</td>
-          <td style="padding:12px;color:#616161;">Nov 10</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">EY - Sandbox</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">2</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">3</td>
-          <td style="padding:12px;color:#616161;">Oct 2</td>
-          <td style="padding:12px;"><span style="background:#fff3e0;color:#e65100;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Inactive</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">2167551 - Sask Polytech - PROD</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">2</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">3</td>
-          <td style="padding:12px;color:#616161;">Nov 23</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">University of Bari</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">2</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">50%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">3</td>
-          <td style="padding:12px;color:#616161;">Nov 25</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Corey Peterson</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">1</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">—</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">5</td>
-          <td style="padding:12px;color:#616161;">Dec 1</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Ben's Sandbox</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">1</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">100%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">4</td>
-          <td style="padding:12px;color:#616161;">Nov 2</td>
-          <td style="padding:12px;"><span style="background:#fff3e0;color:#e65100;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Inactive</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Mayo Clinic</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">1</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">—</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">4</td>
-          <td style="padding:12px;color:#616161;">Nov 24</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Kaltura Learning</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">1</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">100%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">3</td>
-          <td style="padding:12px;color:#616161;">Nov 24</td>
-          <td style="padding:12px;"><span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Active</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Loreal Test (EU) <span style="background:#eceff1;color:#546e7a;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;margin-left:6px;">IRP</span></td>
-          <td style="padding:12px;font-weight:700;color:#424242;">1</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">3</td>
-          <td style="padding:12px;color:#616161;">Sep 24</td>
-          <td style="padding:12px;"><span style="background:#fff3e0;color:#e65100;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Inactive</span></td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">KAF VPaaS Demo <span style="background:#eceff1;color:#546e7a;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;margin-left:6px;">IRP</span></td>
-          <td style="padding:12px;font-weight:700;color:#424242;">1</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">1</td>
-          <td style="padding:12px;color:#616161;">Oct 15</td>
-          <td style="padding:12px;"><span style="background:#fff3e0;color:#e65100;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">Inactive</span></td>
-        </tr>
-      </tbody>
+      <tbody id="topAccountsBody"></tbody>
     </table>
   </div>
 
@@ -980,43 +695,10 @@
           <th style="padding:10px 12px;font-weight:600;color:#616161;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">Entered App</th>
           <th style="padding:10px 12px;font-weight:600;color:#616161;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">Returning Users</th>
           <th style="padding:10px 12px;font-weight:600;color:#616161;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">Video Projects</th>
-          <th style="padding:10px 12px;font-weight:600;color:#616161;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">Potential Creators <span class="tooltip-wrap"><svg xmlns="http://www.w3.org/2000/svg" height="18px" viewBox="0 -960 960 960" width="18px" fill="#9e9e9e" style="vertical-align:middle;cursor:help;"><path d="M513.5-254.5Q528-269 528-290t-14.5-35.5Q499-340 478-340t-35.5 14.5Q428-311 428-290t14.5 35.5Q457-240 478-240t35.5-14.5ZM442-394h74q0-33 7.5-52t42.5-52q26-26 41-49.5t15-56.5q0-56-41-86t-97-30q-57 0-92.5 30T342-618l66 26q5-18 22.5-39t53.5-21q32 0 48 17.5t16 38.5q0 20-12 37.5T506-526q-44 39-54 59t-10 73Zm38 314q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg><span class="tooltip-text">Users who performed content creation, editing, or management actions (uploads, media edits, captures) on the platform in the last 92 days. A heuristic estimate of the addressable audience for Avatar Videos within each account.</span></span></th>
+          <th style="padding:10px 12px;font-weight:600;color:#616161;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">Potential Creators <span class="tooltip-wrap"><svg xmlns="http://www.w3.org/2000/svg" height="18px" viewBox="0 -960 960 960" width="18px" fill="#9e9e9e" style="vertical-align:middle;cursor:help;"><path d="M513.5-254.5Q528-269 528-290t-14.5-35.5Q499-340 478-340t-35.5 14.5Q428-311 428-290t14.5 35.5Q457-240 478-240t35.5-14.5ZM442-394h74q0-33 7.5-52t42.5-52q26-26 41-49.5t15-56.5q0-56-41-86t-97-30q-57 0-92.5 30T342-618l66 26q5-18 22.5-39t53.5-21q32 0 48 17.5t16 38.5q0 20-12 37.5T506-526q-44 39-54 59t-10 73Zm38 314q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg><span class="tooltip-text">Users who performed content creation, editing, or management actions (uploads, media edits, captures) on the platform in the selected period. A heuristic estimate of the addressable audience for Avatar Videos within each account.</span></span></th>
         </tr>
       </thead>
-      <tbody>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">University of Maine System</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">—</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">67</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">10%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">53</td>
-          <td style="padding:12px;font-weight:700;color:#9e9e9e;">1,451</td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Liberty University</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">—</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">64</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">11%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">60</td>
-          <td style="padding:12px;font-weight:700;color:#9e9e9e;">12,443</td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Block, Inc.</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">—</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0</td>
-          <td style="padding:12px;font-weight:700;color:#9e9e9e;">192</td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Allspring Global Investments</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">—</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0</td>
-          <td style="padding:12px;font-weight:700;color:#9e9e9e;">6</td>
-        </tr>
-      </tbody>
+      <tbody id="cohort1Body"></tbody>
     </table>
 
     <!-- Cohort 2 -->
@@ -1040,51 +722,10 @@
           <th style="padding:10px 12px;font-weight:600;color:#616161;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">Entered App</th>
           <th style="padding:10px 12px;font-weight:600;color:#616161;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">Returning Users</th>
           <th style="padding:10px 12px;font-weight:600;color:#616161;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">Video Projects</th>
-          <th style="padding:10px 12px;font-weight:600;color:#616161;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">Potential Creators <span class="tooltip-wrap"><svg xmlns="http://www.w3.org/2000/svg" height="18px" viewBox="0 -960 960 960" width="18px" fill="#9e9e9e" style="vertical-align:middle;cursor:help;"><path d="M513.5-254.5Q528-269 528-290t-14.5-35.5Q499-340 478-340t-35.5 14.5Q428-311 428-290t14.5 35.5Q457-240 478-240t35.5-14.5ZM442-394h74q0-33 7.5-52t42.5-52q26-26 41-49.5t15-56.5q0-56-41-86t-97-30q-57 0-92.5 30T342-618l66 26q5-18 22.5-39t53.5-21q32 0 48 17.5t16 38.5q0 20-12 37.5T506-526q-44 39-54 59t-10 73Zm38 314q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg><span class="tooltip-text">Users who performed content creation, editing, or management actions (uploads, media edits, captures) on the platform in the last 92 days. A heuristic estimate of the addressable audience for Avatar Videos within each account.</span></span></th>
+          <th style="padding:10px 12px;font-weight:600;color:#616161;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">Potential Creators <span class="tooltip-wrap"><svg xmlns="http://www.w3.org/2000/svg" height="18px" viewBox="0 -960 960 960" width="18px" fill="#9e9e9e" style="vertical-align:middle;cursor:help;"><path d="M513.5-254.5Q528-269 528-290t-14.5-35.5Q499-340 478-340t-35.5 14.5Q428-311 428-290t14.5 35.5Q457-240 478-240t35.5-14.5ZM442-394h74q0-33 7.5-52t42.5-52q26-26 41-49.5t15-56.5q0-56-41-86t-97-30q-57 0-92.5 30T342-618l66 26q5-18 22.5-39t53.5-21q32 0 48 17.5t16 38.5q0 20-12 37.5T506-526q-44 39-54 59t-10 73Zm38 314q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg><span class="tooltip-text">Users who performed content creation, editing, or management actions (uploads, media edits, captures) on the platform in the selected period. A heuristic estimate of the addressable audience for Avatar Videos within each account.</span></span></th>
         </tr>
       </thead>
-      <tbody>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Colorado Christian University</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">—</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">76</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">13%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">74</td>
-          <td style="padding:12px;font-weight:700;color:#9e9e9e;">2,425</td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Olivet Nazarene University</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">—</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">10</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">2</td>
-          <td style="padding:12px;font-weight:700;color:#9e9e9e;">490</td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">University of Arkansas Fayetteville</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">—</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">10</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">4</td>
-          <td style="padding:12px;font-weight:700;color:#9e9e9e;">1,120</td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">Saskatchewan Polytechnic</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">—</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">2</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">3</td>
-          <td style="padding:12px;font-weight:700;color:#9e9e9e;">497</td>
-        </tr>
-        <tr style="border-bottom:1px solid #f0f0f0;">
-          <td style="padding:12px;font-weight:500;">California State University, Long Beach</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">—</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">1</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">0%</td>
-          <td style="padding:12px;font-weight:700;color:#424242;">1</td>
-          <td style="padding:12px;font-weight:700;color:#9e9e9e;">101</td>
-        </tr>
-      </tbody>
+      <tbody id="cohort2Body"></tbody>
     </table>
 
   </div>
@@ -1093,45 +734,8 @@
   <!-- Video Creation Methods -->
   <div class="panel table-panel" style="margin-top: 24px;">
     <h2><span class="dot" style="background:#1565c0"></span>Video Creation Methods</h2>
-    <p style="font-size:14px;color:#616161;margin-bottom:16px;line-height:1.5;">Data from the top 20 active accounts (NVP and IRP), last 3 months.</p>
-    <div style="display:flex;flex-direction:column;gap:16px;padding:10px 0;">
-      <div>
-        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-          <span style="font-size:14px;font-weight:500;color:#212121;">Start from scratch</span>
-          <span style="font-size:14px;font-weight:700;color:#1565c0;">281</span>
-        </div>
-        <div style="background:#e3f2fd;border-radius:6px;height:28px;overflow:hidden;">
-          <div style="background:#1565c0;height:100%;border-radius:6px;width:100%;"></div>
-        </div>
-      </div>
-      <div>
-        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-          <span style="font-size:14px;font-weight:500;color:#212121;">Narrate your presentation</span>
-          <span style="font-size:14px;font-weight:700;color:#1565c0;">173</span>
-        </div>
-        <div style="background:#e3f2fd;border-radius:6px;height:28px;overflow:hidden;">
-          <div style="background:#1565c0;height:100%;border-radius:6px;width:62%;"></div>
-        </div>
-      </div>
-      <div>
-        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-          <span style="font-size:14px;font-weight:500;color:#212121;">Generate a video on any topic</span>
-          <span style="font-size:14px;font-weight:700;color:#1565c0;">153</span>
-        </div>
-        <div style="background:#e3f2fd;border-radius:6px;height:28px;overflow:hidden;">
-          <div style="background:#1565c0;height:100%;border-radius:6px;width:54%;"></div>
-        </div>
-      </div>
-      <div>
-        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-          <span style="font-size:14px;font-weight:500;color:#212121;">Create session highlights</span>
-          <span style="font-size:14px;font-weight:700;color:#1565c0;">99</span>
-        </div>
-        <div style="background:#e3f2fd;border-radius:6px;height:28px;overflow:hidden;">
-          <div style="background:#1565c0;height:100%;border-radius:6px;width:35%;"></div>
-        </div>
-      </div>
-    </div>
+    <p style="font-size:14px;color:#616161;margin-bottom:16px;line-height:1.5;">Data from the top 20 active accounts (NVP and IRP), <span class="range-phrase"></span>.</p>
+    <div id="methodsList" style="display:flex;flex-direction:column;gap:16px;padding:10px 0;"></div>
   </div>
 
   <!-- BEGIN COMMENTED OUT: Internal User Feedback
@@ -1716,12 +1320,192 @@
   </div>
 
   <div class="footer">
-    Generated on Dec 8, 2026 &middot; All data: last 3 months (Sep 7 – Dec 8)
+    <span id="footerText"></span>
   </div>
 
 </div>
 
 
 
+<!-- DATA:BEGIN -->
+<script id="reportData" type="application/json">{"updated_at": "Dec 8, 2026", "range_order": ["day", "week", "month", "quarter"], "ranges": {"day": {"label": "Last day", "days": 1, "start": "2026-12-07", "end": "2026-12-08", "unique_users": 13, "total_videos": 18, "returning_users_pct": 8, "avg_videos_per_user": 1.4, "users_over_time": {"day": [{"date": "2026-12-07", "count": 12}, {"date": "2026-12-08", "count": 2}], "week": [{"date": "2026-12-07", "count": 13}], "month": [{"date": "2026-12-01", "count": 13}]}, "video_methods": {"Start from scratch": 19, "Create session highlights": 6, "Narrate your presentation": 3, "Generate a video on any topic": 5}, "top_accounts": [{"name": "Liberty University", "domain": "watch.liberty.edu", "active_users": 3, "videos_created": 8, "last_active": "2026-12-07", "env": "NVP"}, {"name": "Colorado Christian University", "domain": "mediaspace.ccu.edu", "active_users": 2, "videos_created": 1, "last_active": "2026-12-07", "env": "NVP"}, {"name": "Teva Testing", "domain": "tevatest.mediaspace.kaltura.com", "active_users": 2, "videos_created": 3, "last_active": "2026-12-07", "env": "NVP"}, {"name": "Kaltura internal - EDU Team (1651541)", "domain": "eduteam.mediaspace.kaltura.com", "active_users": 1, "videos_created": 2, "last_active": "2026-12-07", "env": "NVP"}, {"name": "McDonald's Prod", "domain": "videohubstg.mcd.com", "active_users": 1, "videos_created": 1, "last_active": "2026-12-07", "env": "NVP"}, {"name": "University of Maine System", "domain": "video.maine.edu", "active_users": 1, "videos_created": 1, "last_active": "2026-12-08", "env": "NVP"}, {"name": "ELM Latam", "domain": "videos.elearningmedia.lat", "active_users": 1, "videos_created": 5, "last_active": "2026-12-08", "env": "NVP"}], "top_returning": {"ELM Latam": 100, "Liberty University": 0, "Kaltura internal - EDU Team (1651541)": 0, "McDonald's Prod": 0, "University of Maine System": 0, "Teva Testing": 0, "Colorado Christian University": 0}, "free_trial": {"Liberty University": {"active_users": 3, "videos_created": 8}, "Colorado Christian University": {"active_users": 2, "videos_created": 1}, "University of Maine System": {"active_users": 1, "videos_created": 1}}, "free_trial_modal": {}, "free_trial_returning": {"Colorado Christian University": 0, "Liberty University": 0, "University of Maine System": 0}, "free_trial_potential": {"Liberty University": 601, "Colorado Christian University": 178, "University of Maine System": 92, "UARK": 45, "Olivet Nazarene University - Production": 27, "2167551 - Sask Polytech - PROD": 14, "California State University, Long Beach": 5, "Block , Inc.": 3, "Allspring Global Investments": 1}}, "week": {"label": "Last week", "days": 7, "start": "2026-12-01", "end": "2026-12-08", "unique_users": 47, "total_videos": 107, "returning_users_pct": 21, "avg_videos_per_user": 2.3, "users_over_time": {"day": [{"date": "2026-12-01", "count": 12}, {"date": "2026-12-02", "count": 10}, {"date": "2026-12-03", "count": 13}, {"date": "2026-12-04", "count": 6}, {"date": "2026-12-05", "count": 3}, {"date": "2026-12-06", "count": 3}, {"date": "2026-12-07", "count": 12}, {"date": "2026-12-08", "count": 2}], "week": [{"date": "2026-11-30", "count": 36}, {"date": "2026-12-07", "count": 13}], "month": [{"date": "2026-12-01", "count": 47}]}, "video_methods": {"Start from scratch": 27, "Narrate your presentation": 20, "Generate a video on any topic": 29, "Create session highlights": 14}, "top_accounts": [{"name": "Liberty University", "domain": "watch.liberty.edu", "active_users": 9, "videos_created": 10, "last_active": "2026-12-07", "env": "NVP"}, {"name": "University of Maine System", "domain": "video.maine.edu", "active_users": 9, "videos_created": 3, "last_active": "2026-12-08", "env": "NVP"}, {"name": "Colorado Christian University", "domain": "mediaspace.ccu.edu", "active_users": 3, "videos_created": 1, "last_active": "2026-12-07", "env": "NVP"}, {"name": "Teva Testing", "domain": "tevatest.mediaspace.kaltura.com", "active_users": 3, "videos_created": 10, "last_active": "2026-12-07", "env": "NVP"}, {"name": "eLearning Media", "domain": "kms.elearningmedia.es", "active_users": 3, "videos_created": 18, "last_active": "2026-12-04", "env": "NVP"}, {"name": "ELM Latam", "domain": "videos.elearningmedia.lat", "active_users": 2, "videos_created": 5, "last_active": "2026-12-08", "env": "NVP"}, {"name": "McDonald's Prod", "domain": "videohubstg.mcd.com", "active_users": 1, "videos_created": 1, "last_active": "2026-12-07", "env": "NVP"}, {"name": "Kaltura internal - EDU Team (1651541)", "domain": "eduteam.mediaspace.kaltura.com", "active_users": 1, "videos_created": 2, "last_active": "2026-12-07", "env": "NVP"}], "top_returning": {"eLearning Media": 67, "ELM Latam": 50, "Teva Testing": 33, "University of Maine System": 0, "Liberty University": 0, "Colorado Christian University": 0, "Kaltura internal - EDU Team (1651541)": 0, "McDonald's Prod": 0}, "free_trial": {"University of Maine System": {"active_users": 9, "videos_created": 3}, "Liberty University": {"active_users": 9, "videos_created": 10}, "Colorado Christian University": {"active_users": 3, "videos_created": 1}}, "free_trial_modal": {}, "free_trial_returning": {"University of Maine System": 0, "Liberty University": 0, "Colorado Christian University": 0}, "free_trial_potential": {"Liberty University": 1823, "Colorado Christian University": 421, "University of Maine System": 311, "UARK": 251, "Olivet Nazarene University - Production": 99, "2167551 - Sask Polytech - PROD": 53, "California State University, Long Beach": 26, "Block , Inc.": 19, "Allspring Global Investments": 2}}, "month": {"label": "Last month", "days": 30, "start": "2026-11-08", "end": "2026-12-08", "unique_users": 123, "total_videos": 222, "returning_users_pct": 26, "avg_videos_per_user": 1.8, "users_over_time": {"day": [{"date": "2026-11-08", "count": 5}, {"date": "2026-11-09", "count": 9}, {"date": "2026-11-10", "count": 8}, {"date": "2026-11-11", "count": 10}, {"date": "2026-11-12", "count": 5}, {"date": "2026-11-13", "count": 10}, {"date": "2026-11-14", "count": 2}, {"date": "2026-11-15", "count": 5}, {"date": "2026-11-16", "count": 7}, {"date": "2026-11-17", "count": 2}, {"date": "2026-11-18", "count": 5}, {"date": "2026-11-19", "count": 8}, {"date": "2026-11-20", "count": 2}, {"date": "2026-11-21", "count": 2}, {"date": "2026-11-22", "count": 7}, {"date": "2026-11-23", "count": 9}, {"date": "2026-11-24", "count": 8}, {"date": "2026-11-25", "count": 3}, {"date": "2026-11-26", "count": 2}, {"date": "2026-11-27", "count": 4}, {"date": "2026-11-28", "count": 1}, {"date": "2026-11-29", "count": 1}, {"date": "2026-11-30", "count": 9}, {"date": "2026-12-01", "count": 12}, {"date": "2026-12-02", "count": 10}, {"date": "2026-12-03", "count": 13}, {"date": "2026-12-04", "count": 6}, {"date": "2026-12-05", "count": 3}, {"date": "2026-12-06", "count": 3}, {"date": "2026-12-07", "count": 12}, {"date": "2026-12-08", "count": 2}], "week": [{"date": "2026-11-02", "count": 5}, {"date": "2026-11-09", "count": 43}, {"date": "2026-11-16", "count": 28}, {"date": "2026-11-23", "count": 27}, {"date": "2026-11-30", "count": 41}, {"date": "2026-12-07", "count": 13}], "month": [{"date": "2026-11-01", "count": 91}, {"date": "2026-12-01", "count": 47}]}, "video_methods": {"Start from scratch": 84, "Narrate your presentation": 61, "Generate a video on any topic": 60, "Create session highlights": 44}, "top_accounts": [{"name": "University of Maine System", "domain": "video.maine.edu", "active_users": 21, "videos_created": 9, "last_active": "2026-12-08", "env": "NVP"}, {"name": "Liberty University", "domain": "watch.liberty.edu", "active_users": 20, "videos_created": 17, "last_active": "2026-12-07", "env": "NVP"}, {"name": "Colorado Christian University", "domain": "mediaspace.ccu.edu", "active_users": 14, "videos_created": 9, "last_active": "2026-12-07", "env": "NVP"}, {"name": "ELM Latam", "domain": "videos.elearningmedia.lat", "active_users": 3, "videos_created": 8, "last_active": "2026-12-08", "env": "NVP"}, {"name": "eLearning Media", "domain": "kms.elearningmedia.es", "active_users": 3, "videos_created": 20, "last_active": "2026-12-04", "env": "NVP"}, {"name": "Teva Testing", "domain": "tevatest.mediaspace.kaltura.com", "active_users": 3, "videos_created": 22, "last_active": "2026-12-07", "env": "NVP"}, {"name": "UARK", "domain": "video.uark.edu", "active_users": 2, "videos_created": 4, "last_active": "2026-11-21", "env": "NVP"}, {"name": "University of Bari", "domain": "2465171-1.kaf.kaltura.com", "active_users": 2, "videos_created": 3, "last_active": "2026-11-25", "env": "NVP"}, {"name": "Kaltura internal - EDU Team (1651541)", "domain": "eduteam.mediaspace.kaltura.com", "active_users": 2, "videos_created": 3, "last_active": "2026-12-07", "env": "NVP"}, {"name": "Annoto", "domain": "2302901.mediaspace.kaltura.com", "active_users": 1, "videos_created": 3, "last_active": "2026-11-10", "env": "NVP"}, {"name": "Mayo Clinic", "domain": "1601341.mediaspace.kaltura.com", "active_users": 1, "videos_created": 1, "last_active": "2026-11-24", "env": "NVP"}, {"name": "Kaltura Learning", "domain": "learning.kaltura.com", "active_users": 1, "videos_created": 1, "last_active": "2026-11-24", "env": "NVP"}, {"name": "2167551 - Sask Polytech - PROD", "domain": "videos.saskpolytech.ca", "active_users": 1, "videos_created": 2, "last_active": "2026-11-23", "env": "NVP"}, {"name": "Olivet Nazarene University - Production", "domain": "video.olivet.edu", "active_users": 1, "videos_created": 1, "last_active": "2026-11-11", "env": "NVP"}, {"name": "McDonald's Prod", "domain": "videohubstg.mcd.com", "active_users": 1, "videos_created": 1, "last_active": "2026-12-07", "env": "NVP"}, {"name": "Kaltura Internal - EMEA SE Team", "domain": "emeateam.mediaspace.kaltura.com", "active_users": 1, "videos_created": 4, "last_active": "2026-11-16", "env": "NVP"}, {"name": "Knowledge Center", "domain": "4834032.mediaspace.kaltura.com", "active_users": 1, "videos_created": 1, "last_active": "2026-11-10", "env": "NVP"}, {"name": "EBRD", "domain": "watch.ebrd.com", "active_users": 2, "videos_created": 2, "last_active": "2026-11-23", "env": "IRP"}], "top_returning": {"eLearning Media": 100, "Teva Testing": 67, "ELM Latam": 67, "Kaltura internal - EDU Team (1651541)": 50, "University of Bari": 50, "Liberty University": 15, "Colorado Christian University": 14, "University of Maine System": 5, "Olivet Nazarene University - Production": 0, "McDonald's Prod": 0, "2167551 - Sask Polytech - PROD": 0, "Kaltura Learning": 0, "Mayo Clinic": 0, "Annoto": 0, "UARK": 0, "Kaltura Internal - EMEA SE Team": 0, "Knowledge Center": 0, "EBRD": 0}, "free_trial": {"University of Maine System": {"active_users": 21, "videos_created": 9}, "Liberty University": {"active_users": 20, "videos_created": 17}, "Colorado Christian University": {"active_users": 14, "videos_created": 9}, "UARK": {"active_users": 2, "videos_created": 4}, "2167551 - Sask Polytech - PROD": {"active_users": 1, "videos_created": 2}, "Olivet Nazarene University - Production": {"active_users": 1, "videos_created": 1}}, "free_trial_modal": {}, "free_trial_returning": {"Liberty University": 15, "Colorado Christian University": 14, "University of Maine System": 5, "Olivet Nazarene University - Production": 0, "2167551 - Sask Polytech - PROD": 0, "UARK": 0}, "free_trial_potential": {"Liberty University": 4879, "Colorado Christian University": 1036, "University of Maine System": 694, "UARK": 583, "Olivet Nazarene University - Production": 205, "2167551 - Sask Polytech - PROD": 180, "Block , Inc.": 70, "California State University, Long Beach": 46, "Allspring Global Investments": 4}}, "quarter": {"label": "Last 3 months", "days": 92, "start": "2026-09-07", "end": "2026-12-08", "unique_users": 419, "total_videos": 838, "returning_users_pct": 30, "avg_videos_per_user": 2.0, "users_over_time": {"day": [{"date": "2026-09-07", "count": 10}, {"date": "2026-09-08", "count": 12}, {"date": "2026-09-09", "count": 9}, {"date": "2026-09-10", "count": 8}, {"date": "2026-09-11", "count": 8}, {"date": "2026-09-12", "count": 4}, {"date": "2026-09-13", "count": 2}, {"date": "2026-09-14", "count": 11}, {"date": "2026-09-15", "count": 14}, {"date": "2026-09-16", "count": 17}, {"date": "2026-09-17", "count": 14}, {"date": "2026-09-18", "count": 9}, {"date": "2026-09-19", "count": 2}, {"date": "2026-09-20", "count": 3}, {"date": "2026-09-21", "count": 15}, {"date": "2026-09-22", "count": 14}, {"date": "2026-09-23", "count": 21}, {"date": "2026-09-24", "count": 17}, {"date": "2026-09-25", "count": 7}, {"date": "2026-09-26", "count": 2}, {"date": "2026-09-27", "count": 9}, {"date": "2026-09-28", "count": 12}, {"date": "2026-09-29", "count": 6}, {"date": "2026-09-30", "count": 10}, {"date": "2026-10-01", "count": 12}, {"date": "2026-10-02", "count": 13}, {"date": "2026-10-03", "count": 3}, {"date": "2026-10-04", "count": 2}, {"date": "2026-10-05", "count": 15}, {"date": "2026-10-06", "count": 16}, {"date": "2026-10-07", "count": 12}, {"date": "2026-10-08", "count": 19}, {"date": "2026-10-09", "count": 10}, {"date": "2026-10-10", "count": 2}, {"date": "2026-10-11", "count": 9}, {"date": "2026-10-12", "count": 13}, {"date": "2026-10-13", "count": 9}, {"date": "2026-10-14", "count": 16}, {"date": "2026-10-15", "count": 14}, {"date": "2026-10-16", "count": 12}, {"date": "2026-10-17", "count": 2}, {"date": "2026-10-18", "count": 5}, {"date": "2026-10-19", "count": 11}, {"date": "2026-10-20", "count": 9}, {"date": "2026-10-21", "count": 9}, {"date": "2026-10-22", "count": 9}, {"date": "2026-10-23", "count": 3}, {"date": "2026-10-24", "count": 3}, {"date": "2026-10-25", "count": 3}, {"date": "2026-10-26", "count": 9}, {"date": "2026-10-27", "count": 9}, {"date": "2026-10-28", "count": 8}, {"date": "2026-10-29", "count": 12}, {"date": "2026-10-30", "count": 4}, {"date": "2026-10-31", "count": 1}, {"date": "2026-11-01", "count": 6}, {"date": "2026-11-02", "count": 16}, {"date": "2026-11-03", "count": 13}, {"date": "2026-11-04", "count": 11}, {"date": "2026-11-05", "count": 13}, {"date": "2026-11-06", "count": 7}, {"date": "2026-11-07", "count": 3}, {"date": "2026-11-08", "count": 5}, {"date": "2026-11-09", "count": 9}, {"date": "2026-11-10", "count": 8}, {"date": "2026-11-11", "count": 10}, {"date": "2026-11-12", "count": 5}, {"date": "2026-11-13", "count": 10}, {"date": "2026-11-14", "count": 2}, {"date": "2026-11-15", "count": 5}, {"date": "2026-11-16", "count": 7}, {"date": "2026-11-17", "count": 2}, {"date": "2026-11-18", "count": 5}, {"date": "2026-11-19", "count": 8}, {"date": "2026-11-20", "count": 2}, {"date": "2026-11-21", "count": 2}, {"date": "2026-11-22", "count": 7}, {"date": "2026-11-23", "count": 9}, {"date": "2026-11-24", "count": 8}, {"date": "2026-11-25", "count": 3}, {"date": "2026-11-26", "count": 2}, {"date": "2026-11-27", "count": 4}, {"date": "2026-11-28", "count": 1}, {"date": "2026-11-29", "count": 1}, {"date": "2026-11-30", "count": 9}, {"date": "2026-12-01", "count": 12}, {"date": "2026-12-02", "count": 10}, {"date": "2026-12-03", "count": 13}, {"date": "2026-12-04", "count": 6}, {"date": "2026-12-05", "count": 3}, {"date": "2026-12-06", "count": 3}, {"date": "2026-12-07", "count": 12}, {"date": "2026-12-08", "count": 2}], "week": [{"date": "2026-09-07", "count": 40}, {"date": "2026-09-14", "count": 50}, {"date": "2026-09-21", "count": 66}, {"date": "2026-09-28", "count": 45}, {"date": "2026-10-05", "count": 65}, {"date": "2026-10-12", "count": 58}, {"date": "2026-10-19", "count": 40}, {"date": "2026-10-26", "count": 41}, {"date": "2026-11-02", "count": 54}, {"date": "2026-11-09", "count": 43}, {"date": "2026-11-16", "count": 28}, {"date": "2026-11-23", "count": 27}, {"date": "2026-11-30", "count": 41}, {"date": "2026-12-07", "count": 13}], "month": [{"date": "2026-09-01", "count": 142}, {"date": "2026-10-01", "count": 183}, {"date": "2026-11-01", "count": 140}, {"date": "2026-12-01", "count": 47}]}, "video_methods": {"Start from scratch": 282, "Narrate your presentation": 171, "Generate a video on any topic": 153, "Create session highlights": 101}, "top_accounts": [{"name": "Colorado Christian University", "domain": "mediaspace.ccu.edu", "active_users": 76, "videos_created": 74, "last_active": "2026-12-07", "env": "NVP"}, {"name": "University of Maine System", "domain": "video.maine.edu", "active_users": 67, "videos_created": 53, "last_active": "2026-12-08", "env": "NVP"}, {"name": "Liberty University", "domain": "watch.liberty.edu", "active_users": 64, "videos_created": 60, "last_active": "2026-12-07", "env": "NVP"}, {"name": "UARK", "domain": "video.uark.edu", "active_users": 10, "videos_created": 4, "last_active": "2026-11-21", "env": "NVP"}, {"name": "Olivet Nazarene University - Production", "domain": "video.olivet.edu", "active_users": 10, "videos_created": 2, "last_active": "2026-11-11", "env": "NVP"}, {"name": "Kaltura internal - EDU Team (1651541)", "domain": "eduteam.mediaspace.kaltura.com", "active_users": 6, "videos_created": 14, "last_active": "2026-12-07", "env": "NVP"}, {"name": "eLearning Media", "domain": "kms.elearningmedia.es", "active_users": 4, "videos_created": 28, "last_active": "2026-12-04", "env": "NVP"}, {"name": "Teva Testing", "domain": "tevatest.mediaspace.kaltura.com", "active_users": 3, "videos_created": 22, "last_active": "2026-12-07", "env": "NVP"}, {"name": "Kaltura Internal - EMEA SE Team", "domain": "emeateam.mediaspace.kaltura.com", "active_users": 3, "videos_created": 8, "last_active": "2026-11-16", "env": "NVP"}, {"name": "Roche STAGE", "domain": "rochestreamingdev.mediaspace.kaltura.com", "active_users": 3, "videos_created": 3, "last_active": "2026-11-05", "env": "NVP"}, {"name": "ELM Latam", "domain": "videos.elearningmedia.lat", "active_users": 3, "videos_created": 8, "last_active": "2026-12-08", "env": "NVP"}, {"name": "Annoto", "domain": "2302901.mediaspace.kaltura.com", "active_users": 2, "videos_created": 5, "last_active": "2026-11-10", "env": "NVP"}, {"name": "2167551 - Sask Polytech - PROD", "domain": "videos.saskpolytech.ca", "active_users": 2, "videos_created": 3, "last_active": "2026-11-23", "env": "NVP"}, {"name": "Roche Learning PROD", "domain": "learnmedia-stg.roche.com", "active_users": 2, "videos_created": 9, "last_active": "2026-11-06", "env": "NVP"}, {"name": "University of Bari", "domain": "2465171-1.kaf.kaltura.com", "active_users": 2, "videos_created": 3, "last_active": "2026-11-25", "env": "NVP"}, {"name": "EY - Sandbox", "domain": "eysandbox.mediaspace.kaltura.com", "active_users": 2, "videos_created": 3, "last_active": "2026-10-02", "env": "NVP"}, {"name": "Ben's Sandbox", "domain": "benssandbox.mediaspace.kaltura.com", "active_users": 1, "videos_created": 4, "last_active": "2026-11-02", "env": "NVP"}, {"name": "GE Aerospace Trial", "domain": "geaerospace.mediaspace.kaltura.com", "active_users": 1, "videos_created": 3, "last_active": "2026-09-24", "env": "NVP"}, {"name": "Kaltura Learning", "domain": "learning.kaltura.com", "active_users": 1, "videos_created": 3, "last_active": "2026-11-24", "env": "NVP"}, {"name": "Knowledge Center", "domain": "4834032.mediaspace.kaltura.com", "active_users": 1, "videos_created": 5, "last_active": "2026-11-10", "env": "NVP"}, {"name": "EBRD", "domain": "watch.ebrd.com", "active_users": 3, "videos_created": 6, "last_active": "2026-11-23", "env": "IRP"}, {"name": "Loreal Test (EU)", "domain": "332.mediaspace.eu.kaltura.com", "active_users": 1, "videos_created": 3, "last_active": "2026-09-24", "env": "IRP"}, {"name": "KAF VPaaS Demo", "domain": "media.jbs.cam.ac.uk", "active_users": 1, "videos_created": 1, "last_active": "2026-10-15", "env": "IRP"}], "top_returning": {"Kaltura Internal - EDU Solutions Engineering (4300033)": 100, "Mayo Clinic": 100, "Knowledge Center": 100, "Kaltura internal - EDU Team (1651541)": 83, "Teva Testing": 67, "ELM Latam": 67, "eLearning Media": 60, "University of Bari": 50, "Annoto": 50, "Roche Learning PROD": 50, "Roche STAGE": 33, "Colorado Christian University": 13, "Liberty University": 11, "University of Maine System": 10, "Kaltura Internal - EMEA SE Team": 0, "UARK": 0, "SAP Media Share": 0, "Olivet Nazarene University - Production": 0, "2167551 - Sask Polytech - PROD": 0, "EY - Sandbox": 0, "EBRD": 33, "KAF VPaaS Demo": 0, "Loreal Test (EU)": 0}, "free_trial": {"Colorado Christian University": {"active_users": 76, "videos_created": 74}, "University of Maine System": {"active_users": 67, "videos_created": 53}, "Liberty University": {"active_users": 64, "videos_created": 60}, "UARK": {"active_users": 10, "videos_created": 4}, "Olivet Nazarene University - Production": {"active_users": 10, "videos_created": 2}, "2167551 - Sask Polytech - PROD": {"active_users": 2, "videos_created": 3}, "California State University, Long Beach": {"active_users": 1, "videos_created": 1}}, "free_trial_modal": {}, "free_trial_returning": {"Colorado Christian University": 13, "Liberty University": 11, "University of Maine System": 10, "UARK": 0, "Olivet Nazarene University - Production": 0, "2167551 - Sask Polytech - PROD": 0, "California State University, Long Beach": 0}, "free_trial_potential": {"Liberty University": 12443, "Colorado Christian University": 2425, "University of Maine System": 1451, "UARK": 1120, "2167551 - Sask Polytech - PROD": 497, "Olivet Nazarene University - Production": 490, "Block , Inc.": 192, "California State University, Long Beach": 101, "Allspring Global Investments": 6}}}}</script>
+<!-- DATA:END -->
+<script>
+(function() {
+  const DATA = JSON.parse(document.getElementById('reportData').textContent);
+  const R = DATA.ranges || {};
+  const ORDER = (DATA.range_order || []).filter(k => R[k]);
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const fmt = s => { const d = parse(s); return MON[d.getMonth()] + ' ' + d.getDate(); };
+  const fmtMonth = s => { const d = parse(s); return MON[d.getMonth()] + ' ' + d.getFullYear(); };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const TD = 'padding:12px;font-weight:700;color:#424242;';
+  const PILL = (bg, fg, t) => `<span style="background:${bg};color:${fg};font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;">${t}</span>`;
+  const IRP = ' <span style="background:#eceff1;color:#546e7a;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;margin-left:6px;">IRP</span>';
+  const COHORTS = {
+    cohort1Body: [['University of Maine System','University of Maine System'], ['Liberty University','Liberty University'],
+                  ['Block, Inc.','Block, Inc.','Block , Inc.'], ['Allspring Global Investments','Allspring Global Investments']],
+    cohort2Body: [['Colorado Christian University','Colorado Christian University'],
+                  ['Olivet Nazarene University','Olivet Nazarene University - Production'],
+                  ['University of Arkansas Fayetteville','UARK'],
+                  ['Saskatchewan Polytechnic','2167551 - Sask Polytech - PROD'],
+                  ['California State University, Long Beach','California State University, Long Beach']]
+  };
+  let range = ORDER.includes('quarter') ? 'quarter' : ORDER[0];
+  let gran = 'week';
+
+  function segmented(container, items, current, onPick, size) {
+    container.innerHTML = items.map(([k, label], i) => {
+      const r = i === 0 ? '6px 0 0 6px' : i === items.length - 1 ? '0 6px 6px 0' : '0';
+      const on = k === current;
+      return `<button type="button" data-k="${k}" aria-pressed="${on}" style="border:1px solid #e0e0e0;${i ? 'border-left:none;' : ''}` +
+        `background:${on ? '#1565c0' : '#fff'};color:${on ? '#fff' : '#424242'};font-size:${size}px;font-weight:600;` +
+        `padding:${size > 12 ? '6px 14px' : '4px 12px'};cursor:pointer;border-radius:${r};">${label}</button>`;
+    }).join('');
+    container.onclick = e => { const b = e.target.closest('button'); if (b) onPick(b.dataset.k); };
+  }
+
+  // ---- Users over time chart ----
+  const canvas = document.getElementById('usersChart');
+  const ctx = canvas.getContext('2d');
+  const GRAN = {day: 'Daily', week: 'Weekly', month: 'Monthly'};
+  function niceMax(v) { const step = v <= 20 ? 4 : v <= 100 ? 20 : v <= 500 ? 100 : 500; return Math.max(step, Math.ceil(v / step) * step); }
+  function drawChart() {
+    const d = R[range];
+    const raw = (d.users_over_time || {})[gran] || [];
+    const data = raw.map(p => ({date: gran === 'month' ? fmtMonth(p.date) : fmt(p.date), value: p.count}));
+    document.getElementById('usersChartTitle').textContent = GRAN[gran] + ' Unique Users';
+    const notes = {
+      day: 'Distinct users per day.',
+      week: 'Distinct users per week (weeks start Monday). The first and last weeks can be partial.',
+      month: 'Distinct users per calendar month. The first and last months can be partial.'
+    };
+    document.getElementById('usersChartNote').textContent = notes[gran];
+    const dpr = window.devicePixelRatio || 1, rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const w = rect.width, h = rect.height, pad = {top: 20, right: 20, bottom: 50, left: 40};
+    const cw = w - pad.left - pad.right, ch = h - pad.top - pad.bottom;
+    ctx.clearRect(0, 0, w, h);
+    if (!data.length) {
+      ctx.fillStyle = '#9e9e9e'; ctx.font = '13px -apple-system, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('No activity in this period', w / 2, h / 2); return;
+    }
+    const maxVal = niceMax(Math.max(...data.map(p => p.value)));
+    const X = i => pad.left + (data.length > 1 ? i * cw / (data.length - 1) : cw / 2);
+    const Y = v => pad.top + ch - ch * v / maxVal;
+    ctx.font = '11px -apple-system, sans-serif';
+    for (let i = 0; i <= 4; i++) {
+      const v = maxVal * i / 4;
+      ctx.strokeStyle = '#eee'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.left, Y(v)); ctx.lineTo(pad.left + cw, Y(v)); ctx.stroke();
+      ctx.fillStyle = '#999'; ctx.textAlign = 'right'; ctx.fillText(v, pad.left - 8, Y(v) + 4);
+    }
+    if (data.length > 1) {
+      ctx.beginPath(); data.forEach((p, i) => i ? ctx.lineTo(X(i), Y(p.value)) : ctx.moveTo(X(i), Y(p.value)));
+      ctx.lineTo(X(data.length - 1), pad.top + ch); ctx.lineTo(X(0), pad.top + ch); ctx.closePath();
+      ctx.fillStyle = 'rgba(21, 101, 192, 0.08)'; ctx.fill();
+      ctx.beginPath(); data.forEach((p, i) => i ? ctx.lineTo(X(i), Y(p.value)) : ctx.moveTo(X(i), Y(p.value)));
+      ctx.strokeStyle = '#1565c0'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.stroke();
+    }
+    data.forEach((p, i) => {
+      ctx.beginPath(); ctx.arc(X(i), Y(p.value), data.length > 40 ? 2.5 : 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#1565c0'; ctx.fill();
+      if (data.length <= 14) {
+        ctx.fillStyle = '#424242'; ctx.textAlign = 'center'; ctx.font = '600 11px -apple-system, sans-serif';
+        ctx.fillText(p.value, X(i), Y(p.value) - 8);
+      }
+    });
+    ctx.fillStyle = '#999'; ctx.font = '10px -apple-system, sans-serif'; ctx.textAlign = 'center';
+    const every = Math.max(1, Math.ceil(data.length / 14));
+    data.forEach((p, i) => {
+      if ((i % every === 0 && i <= data.length - every) || i === data.length - 1) {
+        ctx.save(); ctx.translate(X(i), pad.top + ch + 16); ctx.rotate(-0.4); ctx.fillText(p.date, 0, 0); ctx.restore();
+      }
+    });
+  }
+  function renderGranToggle() {
+    segmented(document.getElementById('periodToggle'),
+      [['day','Day'], ['week','Week'], ['month','Month']], gran, k => { gran = k; renderGranToggle(); drawChart(); }, 12);
+  }
+
+  // ---- Sections ----
+  function render() {
+    const d = R[range];
+    const end = d.end, endDate = parse(end);
+    const span = `${d.label} · ${fmt(d.start)} – ${fmt(end)}`;
+    document.querySelectorAll('.range-badge').forEach(el => el.textContent = span);
+    document.querySelectorAll('.range-phrase').forEach(el => el.textContent = d.label.toLowerCase());
+    document.getElementById('updatedAt').textContent = 'Updated ' + DATA.updated_at;
+    document.getElementById('footerText').textContent = `Generated on ${DATA.updated_at} · Showing: ${d.label.toLowerCase()} (${fmt(d.start)} – ${fmt(end)})`;
+
+    document.getElementById('kpiUsers').textContent = d.unique_users;
+    document.getElementById('kpiProjects').textContent = d.total_videos;
+    document.getElementById('kpiAvg').textContent = d.avg_videos_per_user.toFixed(1);
+    document.getElementById('kpiReturning').textContent = d.returning_users_pct + '%';
+
+    // Default chart granularity follows the range
+    const accts = [...d.top_accounts].sort((a, b) => b.active_users - a.active_users || b.videos_created - a.videos_created);
+    document.getElementById('topCount').textContent = accts.length;
+    const cutoff = new Date(endDate); cutoff.setDate(cutoff.getDate() - 30);
+    document.getElementById('topAccountsBody').innerHTML = accts.length ? accts.map(a => {
+      const ret = d.top_returning[a.name];
+      const active = a.last_active && parse(a.last_active) >= cutoff;
+      return `<tr style="border-bottom:1px solid #f0f0f0;">
+        <td style="padding:12px;font-weight:500;">${esc(a.name)}${a.env === 'IRP' ? IRP : ''}</td>
+        <td style="${TD}">${a.active_users}</td>
+        <td style="${TD}">${ret === undefined ? '—' : ret + '%'}</td>
+        <td style="${TD}">${a.videos_created}</td>
+        <td style="padding:12px;color:#616161;">${a.last_active ? fmt(a.last_active) : '—'}</td>
+        <td style="padding:12px;">${active ? PILL('#e8f5e9', '#2e7d32', 'Active') : PILL('#fff3e0', '#e65100', 'Inactive')}</td>
+      </tr>`;
+    }).join('') : '<tr><td colspan="6" style="padding:16px 12px;color:#9e9e9e;">No account activity in this period.</td></tr>';
+
+    for (const [id, rows] of Object.entries(COHORTS)) {
+      document.getElementById(id).innerHTML = rows.map(([label, key, potKey]) => {
+        const a = d.free_trial[key] || {active_users: 0, videos_created: 0};
+        const modal = d.free_trial_modal[key];
+        const pot = d.free_trial_potential[potKey || key];
+        return `<tr style="border-bottom:1px solid #f0f0f0;">
+          <td style="padding:12px;font-weight:500;">${esc(label)}</td>
+          <td style="${TD}">${modal ? modal.toLocaleString() : '—'}</td>
+          <td style="${TD}">${a.active_users}</td>
+          <td style="${TD}">${d.free_trial_returning[key] || 0}%</td>
+          <td style="${TD}">${a.videos_created}</td>
+          <td style="padding:12px;font-weight:700;color:#9e9e9e;">${pot === undefined ? '—' : pot.toLocaleString()}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    const vm = Object.entries(d.video_methods).sort((a, b) => b[1] - a[1]);
+    const mx = vm.length ? vm[0][1] : 1;
+    document.getElementById('methodsList').innerHTML = vm.length ? vm.map(([k, v]) => `<div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+          <span style="font-size:14px;font-weight:500;color:#212121;">${esc(k)}</span>
+          <span style="font-size:14px;font-weight:700;color:#1565c0;">${v}</span>
+        </div>
+        <div style="background:#e3f2fd;border-radius:6px;height:28px;overflow:hidden;">
+          <div style="background:#1565c0;height:100%;border-radius:6px;width:${Math.round(v * 100 / mx)}%;"></div>
+        </div>
+      </div>`).join('') : '<div style="color:#9e9e9e;font-size:14px;">No videos started in this period.</div>';
+
+    segmented(document.getElementById('rangeFilter'), ORDER.map(k => [k, R[k].label]), range, k => {
+      range = k;
+      gran = {day: 'day', week: 'day', month: 'week', quarter: 'week'}[k] || 'week';
+      render();
+    }, 13);
+    renderGranToggle();
+    drawChart();
+  }
+
+  if (!range) {
+    document.getElementById('rangeFilter').textContent = 'No data yet — run ./update_report.sh';
+    return;
+  }
+  render();
+  window.addEventListener('resize', drawChart);
+})();
+</script>
 </body>
 </html>
